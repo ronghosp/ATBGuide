@@ -45,7 +45,7 @@ button{min-height:44px;padding:6px 16px;border-radius:6px;border:1px solid var(-
 .ghost{background:transparent;color:var(--acc)}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .msg{padding:12px 16px;margin:0 0 14px;border-radius:6px;background:var(--ambb);color:var(--ink)}.msg.stop{background:var(--redb)}
-.msg b{display:block}.msg p,.msg ul{margin:2px 0 0}
+.msg b{display:block}.vbar{display:none}.newp{border:1px solid var(--mut);border-radius:6px;padding:8px 14px;max-width:none}.msg.vd{font-size:16px}.msg.vd b{font-size:22px;line-height:1.35;margin-bottom:4px}.msg.vd.no{background:var(--hi)}.msg p,.msg ul{margin:2px 0 0}
 .blk{margin:0 0 26px}.blk>h2{margin:0 0 2px}.blk>p{color:var(--mut);margin-bottom:8px}
 .blk.now>h2:after{content:"ตรงกับข้อมูลที่กรอก";font-size:14px;font-weight:600;background:var(--acc);color:var(--bg);padding:2px 9px;border-radius:12px;margin-left:10px;white-space:nowrap}
 .rx{border-top:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:4px 26px}
@@ -89,6 +89,7 @@ details.blk{border-top:1px solid var(--line);padding-top:6px}summary{cursor:poin
 main{padding:18px 16px 48px}h1{font-size:26px}
 .cols{columns:1}.two{display:block}#out{margin-top:26px}.rx{grid-template-columns:minmax(0,1fr)}
 .blk.now>h2:after{display:table;margin:4px 0 0}
+.vbar{display:block;position:sticky;bottom:0;width:calc(100% + 32px);margin:0 -16px;border:0;border-top:2px solid var(--ink);border-radius:0;padding:12px 16px;text-align:left;font-size:17px;font-weight:700;line-height:1.35;background:var(--ambb);color:var(--ink);z-index:2}.vbar.no{background:var(--hi)}.vbar.stop{background:var(--redb)}
 .mx .name{width:116px;font-size:14px}.mx td b{font-size:16px}
 .tr{grid-template-columns:minmax(0,1fr)}.hb{grid-template-columns:118px minmax(0,1fr) 84px;font-size:14.5px}
 .big{grid-template-columns:minmax(0,1fr);gap:10px}.big b{font-size:28px}
@@ -97,26 +98,29 @@ main{padding:18px 16px 48px}h1{font-size:26px}
 /*PRINT*/@media print{
 @page{size:A4;margin:14mm 13mm}
 :root{--bg:#fff!important;--ink:#000!important;color-scheme:light}
-#side,#bar,.noprint,#shade{display:none!important}#shell{display:block}main{padding:0;max-width:none}
+#side,#bar,.vbar,.noprint,#shade{display:none!important}#shell{display:block}main{padding:0;max-width:none}
 body{font-size:12.5px;line-height:1.5}#notice{background:#fff;color:#000;border:1px solid #000;padding:4px 8px;font-size:12px;margin-bottom:10px}
 h1{font-size:20px}h2{font-size:15px;margin:14px 0 4px}h3{font-size:13.5px}.rx.off h3{font-size:11.5px}.mx td.off b{font-size:11px}p,ul{max-width:none;margin-bottom:6px}li{margin-bottom:2px}
 .small{font-size:11px}th,td{padding:3px 5px;font-size:12px}thead th{font-size:11.5px}.big{padding:8px 12px;margin:8px 0}.big b{font-size:22px}.big span{font-size:12px}.hb{grid-template-columns:150px minmax(0,1fr) 90px;padding:1px 0}.hb .trk{height:13px}
 tr,.hb,.big,.sign{break-inside:avoid}h2,h3{break-after:avoid}.trk,.trk i,.c,.big{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }/*END*/
 </style></head><body>
-<div id="notice"><b>ข้อมูลสำหรับใช้ใน รพ.ร้องกวางเท่านั้น</b><span>รุ่น beta แพทย์และเภสัชกรของ รพ. ดูเบื้องต้นแล้ว ใช้ประกอบการตัดสินใจ ไม่แทนดุลยพินิจของแพทย์</span></div>
+<div id="notice"><b>ข้อมูลสำหรับใช้ใน รพ.ร้องกวางเท่านั้น</b><span>รุ่น beta ใช้ประกอบการตัดสินใจ ไม่แทนดุลยพินิจของแพทย์</span></div>
 <div id="bar"><button id="menu" type="button" aria-controls="side" aria-expanded="false" aria-label="เปิดเมนู">☰</button><b id="barname">เลือกยา</b></div>
 <div id="shell">
 <nav id="side" aria-label="เมนูหลัก">
   <div class="brand"><b>เลือก ATB</b><span>โรงพยาบาลร้องกวาง (beta)</span></div>
   <a href="#pick">เลือกยา</a>
+  <a href="#wound" data-p="wound">Fresh wound</a>
+  <a href="#diarrhea" data-p="diarrhea">Acute diarrhea</a>
+  <a href="#uri" data-p="uri">URI</a>
   <a href="#antibiogram">Antibiogram</a>
   <a href="#renal">Renal dosing</a>
   <a href="#ptc">ข้อมูลสำหรับ PTC</a>
   <a href="#formulary">Hospital formulary</a>
   <a href="#method">วิธีคิดและ references</a>
   <a href="#admin">Admin log in</a>
-  <div class="ver">รุ่น 0.4.1 beta<br>30 ธ.ค. 2569<br>Antibiogram ม.ค. 2567 ถึง ส.ค. 2569</div>
+  <div class="ver">รุ่น 0.5.0 beta<br>30 ธ.ค. 2569<br>Antibiogram ม.ค. 2567 ถึง ส.ค. 2569</div>
 </nav>
 <div id="shade" hidden></div>
 <main>
@@ -150,6 +154,10 @@ tr,.hb,.big,.sign{break-inside:avoid}h2,h3{break-after:avoid}.trk,.trk i,.c,.big
     <div id="out" aria-live="polite"></div>
   </div>
 </section>
+
+<section id="p-wound"></section>
+<section id="p-diarrhea"></section>
+<section id="p-uri"></section>
 
 <section id="p-antibiogram">
   <h1>Antibiogram ของ รพ.ร้องกวาง</h1>
@@ -208,6 +216,13 @@ tr,.hb,.big,.sign{break-inside:avoid}h2,h3{break-after:avoid}.trk,.trk i,.c,.big
     <li>Carbapenem ปี 2567 และ 2568 ทดสอบเฉพาะบาง isolates ซึ่งมักเป็นเชื้อที่ resistant กว่า ค่าที่ได้จึงอาจต่ำกว่าจริง</li>
     <li>ไม่แสดงค่าเมื่อมีผล susceptibility ไม่ถึง 80% ของ isolates</li>
   </ul>
+  <h2>Fresh wound, acute diarrhea และ URI</h2>
+  <ul>
+    <li>ช่วยตอบว่าต้องให้ ATB หรือไม่ ใช้เกณฑ์ RDU ของไทยเป็นหลัก <a href="#method">[11]</a> <a href="#method">[15]</a> <a href="#method">[18]</a> และเทียบกับ guideline ต่างประเทศ <a href="#method">[10]</a> <a href="#method">[12]</a> <a href="#method">[13]</a> <a href="#method">[14]</a> <a href="#method">[16]</a></li>
+    <li><b>Fresh wound:</b> guideline ไทยให้ ATB ในแผลเสี่ยง 2 วัน ส่วน AAST 2024 แคบกว่าและไม่เกิน 24 ชั่วโมง ให้แพทย์ของ รพ. ตกลงกันว่าจะใช้เกณฑ์ใด</li>
+    <li><b>Acute diarrhea:</b> guideline ไทยใช้ norfloxacin เป็นตัวหลัก ส่วน ACG ให้ azithromycin เป็น first-line ใน Southeast Asia แอปแสดงทั้งสองตัว</li>
+    <li>ไม่ได้ใช้ antibiogram ของ รพ. เพราะไม่มีผลเชื้อจากสามกลุ่มนี้มากพอ</li>
+  </ul>
   <h2>ข้อจำกัดของข้อมูลต้นทาง</h2>
   <ul>
     <li>ข้อมูลปี 2569 ยังไม่มีผล co-trimoxazole, vancomycin, nitrofurantoin, fosfomycin และ colistin จะเติมเมื่อได้ข้อมูลครบ</li>
@@ -215,7 +230,7 @@ tr,.hb,.big,.sign{break-inside:avoid}h2,h3{break-after:avoid}.trk,.trk i,.c,.big
     <li>ค่ารวม all specimens ของบาง species ในปี 2567 และ 2568 คำนวณจากผลบวกของตารางแยก specimen</li>
   </ul>
   <h2>สิ่งที่แอปนี้ไม่ครอบคลุม</h2>
-  <p>เด็กและผู้ที่อายุต่ำกว่า 18 ปี ผู้ป่วย dialysis, meningitis, intra-abdominal infection, bone and joint infection, infective endocarditis, TB, HAP/VAP, fungal infection และ viral infection ข้อความจำกัดการใช้ที่หัวหน้าจอเป็นคำเตือน ไม่ใช่ระบบป้องกันการเข้าถึง</p>
+  <p>เด็กและผู้ที่อายุต่ำกว่า 18 ปี ผู้ป่วย dialysis, meningitis, intra-abdominal infection, bone and joint infection, infective endocarditis, TB, HAP/VAP, fungal infection และ antiviral treatment ข้อความจำกัดการใช้ที่หัวหน้าจอเป็นคำเตือน ไม่ใช่ระบบป้องกันการเข้าถึง</p>
   <h2>References</h2>
   <ol id="refs"></ol>
 </section>
@@ -261,6 +276,8 @@ const D={
  AZM:{n:'Azithromycin',b:[[0,'500 mg q24h']],r:[6]},
  DOX:{n:'Doxycycline (PO)',b:[[0,'100 mg q12h']],r:[6,10]},
  VAN:{n:'Vancomycin (inj)',b:[[60,'30 mg/kg/day แบ่งให้ 2 ครั้ง ปรับตาม drug level'],[0,`${ASK} ปรับตาม drug level`]],r:[5]},
+ NOR:{n:'Norfloxacin (PO)',b:[[60,'400 mg bid'],[0,ASK]],r:[15],t:'ใช้กับ acute diarrhea เท่านั้น'},
+ PNV:{n:'Penicillin V (PO)',beta:1,b:[[60,'500 mg bid'],[0,ASK]],r:[17],t:'Dose สำหรับ GAS pharyngitis'},
  PEN:{n:'Penicillin G (inj)',beta:1,b:[[60,'2 ถึง 4 million units q4-6h'],[0,ASK]],r:[5]}
 };
 /* ---------- กลุ่มอาการ: คืนบล็อกทางเลือก ----------
@@ -352,6 +369,64 @@ const pick=()=>{const c=ctx(),s=S[c.syn];$('pregbox').hidden=c.sex==='m';let h='
  h+=`<p class="small">คำแนะนำในหน้านี้เป็นรุ่น beta แพทย์และเภสัชกรของ รพ. ดูเบื้องต้นแล้ว. References หลัก ${ref(...r.r)}</p>`;
  $('out').innerHTML=h};
 
+/* ---------- ต้องให้ ATB ไหม: fresh wound, acute diarrhea, URI ----------
+ OPEN = หน้าที่เปิดให้เห็นในเมนู เอาชื่อออกเพื่อซ่อนหน้านั้น */
+const OPEN=['wound','diarrhea','uri'];
+const x=(d,o,t='')=>({d,o,t}), go2=(syn,t)=>`<a href="#pick" data-syn="${syn}">${t}</a>`;
+const N={
+ wound:{t:'Fresh wound',lead:'แผลสดจากอุบัติเหตุในผู้ใหญ่ ที่ยังไม่มีการติดเชื้อ ติ๊กเฉพาะข้อที่พบ',
+  g:[['แผล',[['bite','Animal bite หรือ human bite'],['dirt','ปนเปื้อนอุจจาระ น้ำสกปรก น้ำลาย หรือล้างสิ่งสกปรกออกไม่หมด'],['nec','Tissue necrosis บริเวณกว้าง'],['crush','Crush injury'],['punc','Puncture wound หรือแผลที่เท้า ที่ล้างยาก'],['edge','ขอบแผลไม่เรียบ เย็บปิดไม่สนิท'],['deep','ลึกถึง muscle, tendon หรือ bone'],['len','ยาวเกิน 5 cm'],['late','มาถึงช้ากว่า 6 ชั่วโมง']]],
+   ['ผู้ป่วย',[['host','อายุเกิน 65 ปี, DM, cirrhosis, alcoholism, cancer, peripheral vascular disease หรือใช้ immunosuppressant']]],
+   ['ต้องดูก่อน',[['inf','มีหนอง หรือบวมแดงลาม'],['frac','Open fracture หรือสงสัย joint, tendon, nerve หรือ vascular injury']]]],
+  f:c=>{
+   if(c.frac)return{k:'stop',h:'ปรึกษาศัลยแพทย์หรือส่งต่อ',p:'Open fracture ต้องเริ่ม ATB (inj) ภายใน 1 ชั่วโมง '+ref(12)+' หน้านี้ใช้กับแผลที่ไม่มี fracture เท่านั้น'};
+   if(c.inf)return{k:'stop',h:'เป็น infected wound แล้ว ไม่ใช่ prophylaxis',p:'ไปที่หน้าเลือกยา: '+go2('cel','Cellulitis')+' หรือ '+go2('abs','Skin abscess')};
+   if(c.bite)return{k:'go',h:'ให้ ATB 3 ถึง 5 วัน',p:'Guideline ไทยให้ ATB ในแผลที่ถูกกัด '+ref(11)+' ส่วน IDSA เน้นแผลที่มือหรือใบหน้า แผลลึก แผลบวม และ immunocompromised '+ref(5),x:c.all?[x('CLI','300 mg PO tid','ให้ร่วมกับ co-trimoxazole เพราะไม่ cover Pasteurella'),...(c.pg?[]:[x('SXT','160/800 mg PO bid','ให้ร่วมกับ clindamycin')])]:[x('AMCp','1 g (875/125) PO bid')],r:[5,11,12],pgx:c.all&&c.pg};
+   if(c.dirt||c.nec)return{k:'go',h:'ให้ ATB 2 วัน',p:'Contaminated wound ต้อง irrigation และ debridement ให้สะอาดด้วย ATB ทดแทนการล้างแผลไม่ได้',x:c.all?[x('CLI','300 mg PO tid')]:[x('AMCp','1 g (875/125) PO bid')],r:[11,15,18]};
+   if(c.crush||c.punc||c.edge||c.deep||c.len||c.late||c.host)return{k:'go',h:'พิจารณาให้ ATB ไม่เกิน 2 วัน',p:'Guideline ไทยจัดเป็นแผลที่เสี่ยงติดเชื้อ และให้ 2 วัน '+ref(11,15,18)+' ส่วน AAST 2024 ให้เฉพาะแผลหรือผู้ป่วยที่เสี่ยงสูง และไม่เกิน 24 ชั่วโมง '+ref(12),x:c.all?[x('CLI','300 mg PO tid')]:[x('DIC','250 ถึง 500 mg PO qid','ก่อนอาหารและก่อนนอน'),x('LEX','500 mg PO qid','alternative')],r:[11,12,18]};
+   return{k:'no',h:'ไม่ต้องให้ ATB',p:'Clean wound ในผู้ป่วยที่ภูมิคุ้มกันปกติ ติดเชื้อน้อยกว่า 5% และ ATB ทั้ง PO, inj และ topical ไม่ช่วยลดการติดเชื้อ '+ref(18,12),r:[11,12,18]}},
+  w:c=>['ล้างแผลด้วย NSS หรือน้ำสะอาด ไม่ใส่ antiseptic ลงในแผลที่ล้างสะอาดแล้ว '+ref(18),'Tetanus: ฉีด Td ถ้าวัคซีนไม่ครบหรือไม่ทราบประวัติ ถ้าครบแล้วให้กระตุ้นเมื่อเข็มสุดท้ายเกิน 10 ปีใน clean minor wound หรือเกิน 5 ปีในแผลอื่น พิจารณา TIG ถ้าแผลสกปรกและวัคซีนไม่ครบ '+ref(19),...(c.bite?['Rabies: ประเมิน rabies vaccine และ RIG ทุกรายที่ถูกสัตว์เลี้ยงลูกด้วยนมกัด '+ref(11)]:[]),'บอกผู้ป่วยให้กลับมาเมื่อปวด บวม แดงมากขึ้น มีหนอง หรือมี fever และนัดดูแผลใน 2 ถึง 3 วันถ้าเป็นแผลเสี่ยง']},
+ diarrhea:{t:'Acute diarrhea',lead:'ผู้ใหญ่ที่ถ่ายเหลวไม่เกิน 14 วัน ติ๊กเฉพาะข้อที่พบ',
+  g:[['อาการและ stool exam',[['fev','Fever ตั้งแต่ 38°C'],['blood','ถ่ายเป็นเลือดหรือมูกเลือด (dysentery)'],['wbc','Stool exam พบทั้ง WBC และ RBC'],['chol','สงสัย cholera: ถ่ายเป็นน้ำซาวข้าวปริมาณมาก หรือมีการระบาด']]],
+   ['ผู้ป่วย',[['host','Severe immunocompromised'],['cd','ได้ ATB หรือ admit ในช่วง 3 เดือนที่ผ่านมา']]],
+   ['ต้องดูก่อน',[['sep','Sepsis หรือ shock ที่ไม่ดีขึ้นหลังให้สารน้ำ']]]],
+  f:c=>{const inv=c.fev&&(c.blood||c.wbc);
+   if(c.sep)return{k:'stop',h:'ดูแลแบบ sepsis',p:'ให้สารน้ำ ส่ง hemoculture และ stool culture แล้วไปที่หน้าเลือกยา: '+go2('sepx','Sepsis, unknown source')};
+   if(c.chol)return{k:'go',h:'Cholera: ให้ ATB ร่วมกับ rehydration',p:'Rehydration สำคัญที่สุด ส่ง stool culture หรือ rectal swab ก่อนให้ยา และแจ้งงานควบคุมโรคทันที เลือกตัวใดตัวหนึ่งตาม susceptibility ในพื้นที่ '+ref(10),x:[x('AZM','1 g PO single dose'),...(c.pg?[]:[x('DOX','300 mg PO single dose'),x('CIP','1 g PO single dose')])],r:[10]};
+   if(c.cd&&!inv)return{k:'no',h:'ยังไม่ให้ empiric ATB',p:'นึกถึง C. difficile: หยุด ATB เดิมถ้าทำได้ ส่ง C. difficile test ถ้าส่งได้ และปรึกษาอายุรแพทย์',r:[13]};
+   if(inv)return{k:'go',h:'พิจารณาให้ ATB',p:'Invasive diarrhea: ส่ง stool culture ก่อนให้ยา เลือกตัวใดตัวหนึ่ง และปรับตามผล '+(c.cd?'นึกถึง C. difficile ด้วย ':'')+ref(13,14,15),x:[x('AZM','500 mg PO once daily 3 วัน','ACG ให้เป็น first-line ใน Southeast Asia เพราะ Campylobacter ดื้อ fluoroquinolone มาก'),...(c.pg?[]:[x('NOR','400 mg PO bid 3 ถึง 5 วัน','ตาม guideline RDU ไทย'),x('CIP','500 mg PO bid 3 วัน')])],r:[13,14,15]};
+   if(c.host)return{k:'go',h:'ส่ง stool culture และปรึกษาอายุรแพทย์',p:'IDSA ให้พิจารณา empiric ATB เมื่อ immunocompromised และป่วยรุนแรง แอปไม่เสนอยาในกรณีนี้ '+ref(13),r:[13]};
+   if(c.blood||c.wbc)return{k:'no',h:'ยังไม่ให้ ATB รอผล stool culture',p:'ถ่ายเป็นเลือดแต่ไม่มี fever ต้องระวัง STEC ซึ่ง ATB อาจเพิ่มความเสี่ยง HUS และนึกถึง E. histolytica '+ref(13),r:[13]};
+   return{k:'no',h:'ไม่ต้องให้ ATB',p:(c.fev?'มี fever อย่างเดียว โดยไม่มีเลือดในอุจจาระหรือ WBC และ RBC ยังไม่ใช่ข้อบ่งชี้ '+ref(15)+'. ':'')+'ส่วนใหญ่เกิดจาก virus หรือ toxin ซึ่ง ATB ไม่ช่วยให้หายเร็วขึ้น '+ref(13,14),r:[13,14,15]}},
+  w:c=>['ให้ ORS และประเมิน dehydration ทุกราย ถ้า severe ให้ IV fluid',...(c.fev||c.blood||c.wbc||c.cd?['เลี่ยง loperamide เมื่อมี fever, ถ่ายเป็นเลือด หรือสงสัย C. difficile']:[]),'บอกผู้ป่วยให้กลับมาเมื่อมี fever ถ่ายเป็นเลือด ดื่มน้ำไม่ได้ ปัสสาวะน้อย หรือไม่ดีขึ้นใน 2 ถึง 3 วัน']},
+ uri:{t:'URI',lead:'Common cold, pharyngitis, sinusitis และ acute bronchitis ในผู้ใหญ่ ติ๊กเฉพาะข้อที่พบ',
+  g:[['Pharyngitis (Centor score)',[['c1','Fever เกิน 38°C'],['c2','Tonsillar exudate'],['c3','Tender anterior cervical lymph node'],['c4','ไม่มี cough']]],
+   ['RADT ของ group A Streptococcus',[['rp','ผลบวก'],['rn','ผลลบ']]],
+   ['Sinusitis',[['s1','มีน้ำมูกหรือปวดใบหน้าเกิน 10 วันและไม่ดีขึ้น'],['s2','Fever ตั้งแต่ 39°C ร่วมกับ purulent discharge หรือปวดใบหน้า 3 ถึง 4 วันติดกัน'],['s3','ดีขึ้นแล้วกลับแย่ลงอีก']]],
+   ['ต้องดูก่อน',[['pn','HR ตั้งแต่ 100, RR ตั้งแต่ 24, SpO₂ ต่ำ หรือฟังปอดผิดปกติเฉพาะที่'],['red','Trismus, น้ำลายไหล, stridor, เสียงอู้อี้, ตาบวม, ปวดศีรษะรุนแรง หรือซึม']]]],
+  f:c=>{const n=['c1','c2','c3','c4'].filter(k=>c[k]).length,sn=c.s1||c.s2||c.s3;
+   if(c.red)return{k:'stop',h:'ปรึกษาแพทย์ ENT หรือส่งต่อทันที',p:'นึกถึง peritonsillar หรือ deep neck abscess, epiglottitis, orbital หรือ intracranial complication'};
+   if(c.pn)return{k:'stop',h:'หา pneumonia ก่อน',p:'ส่ง CXR ถ้าเป็น pneumonia ไปที่หน้าเลือกยา: '+go2('cap','CAP')+' '+ref(16)};
+   if(sn)return{k:'go',h:'พิจารณาให้ ATB 5 วัน',p:'เข้าได้กับ acute bacterial sinusitis ถ้าอาการไม่รุนแรงและติดตามได้ ให้ watchful waiting ก่อนได้ '+ref(10,16),x:c.all?(c.pg?[]:[x('DOX','100 mg PO bid')]):[x('AMCp','500/125 mg PO tid'),x('AMX','1 g PO tid','alternative')],r:[10,16],pgx:c.all&&c.pg};
+   if(c.rn)return{k:'no',h:'ไม่ต้องให้ ATB',p:'RADT เป็นลบ ผู้ใหญ่ไม่ต้องส่ง throat culture ซ้ำ '+ref(17),r:[16,17]};
+   if(c.rp||n>=3)return{k:'go',h:c.rp?'GAS pharyngitis: ให้ ATB 10 วัน':`Centor ${n}: ส่ง RADT ถ้าทำได้ ถ้าทำไม่ได้พิจารณาให้ ATB 10 วัน`,p:c.rp?'ให้ครบ 10 วัน '+ref(17):`Centor 3 ถึง 4 มีโอกาสเป็น GAS ราว 28 ถึง 53% จึงควรยืนยันก่อนให้ยา `+ref(15)+' WHO ให้งด ATB ได้ถ้าเสี่ยง rheumatic fever ต่ำ '+ref(10),x:c.all?[x('AZM','500 mg PO วันแรก แล้ว 250 mg once daily อีก 4 วัน'),x('CLI','300 mg PO tid 10 วัน')]:[x('AMX','500 mg PO bid'),x('PNV','500 mg PO bid')],r:[10,15,17]};
+   return{k:'no',h:'ไม่ต้องให้ ATB',p:(n?`Centor ${n} มีโอกาสเป็น GAS น้อย. `:'')+'Common cold และ acute bronchitis เกิดจาก virus เป็นส่วนใหญ่ น้ำมูกหรือเสมหะเปลี่ยนสี และไอนาน ไม่ใช่ข้อบ่งชี้ของ ATB '+ref(10,16),r:[10,15,16]}},
+  w:()=>['ให้ symptomatic treatment เช่น paracetamol และล้างจมูกด้วย NSS','บอกผู้ป่วยว่าไออาจนาน 2 ถึง 3 สัปดาห์ ให้กลับมาเมื่อหายใจเหนื่อย fever เกิน 3 วัน กลืนไม่ได้ หรือดีขึ้นแล้วกลับแย่ลง','Acute otitis media ในผู้ใหญ่ไม่อยู่ในหน้านี้ ให้ตรวจหูและปรึกษาแพทย์ ENT']}
+};
+const NC=[['all','Severe allergy ต่อ penicillin หรือ cephalosporin'],['pg','Pregnancy'],['ren','CrCl ต่ำกว่า 60, dialysis หรือ AKI']],NS={};
+const need=p=>{const q=N[p],c=NS[p]||(NS[p]={}),o=q.f(c),ds=(o.x||[]).filter(z=>!(c.all&&D[z.d].beta));
+ const one=z=>{const d=D[z.d];return`<div class="rx ${off(z.d)}"><div><h3>${d.n.replace(/ \((PO|dose|inj).*\)$/,'')} ${av(z.d)}</h3><div class="ds">${c.ren&&!['AZM','DOX','CLI'].includes(z.d)?ASK+'เรื่อง dose':z.o}</div>${z.t?`<div class="nt">${z.t}</div>`:''}</div></div>`};
+ const hd=Object.values(c).some(Boolean)?o.h:'ถ้าไม่พบข้อใดเลย: '+o.h;$('b-'+p).className='vbar '+o.k;$('b-'+p).textContent=hd;
+ $('n-'+p).innerHTML=`<div class="msg vd ${o.k}"><b>${hd}</b>${o.p||''}</div>${ds.map(one).join('')}${o.pgx?`<div class="msg stop"><b>Pregnancy ร่วมกับ severe allergy</b>${ASK}และสูติแพทย์ก่อนเลือกยา</div>`:''}${o.k==='stop'?'':`<div class="blk"><h2>อย่าลืม</h2><ul>${q.w(c).map(z=>`<li>${z}</li>`).join('')}</ul></div>`}${o.r?`<p class="small">References หลัก ${ref(...o.r)}</p>`:''}`};
+for(const p in N){const q=N[p],ck=([k,t])=>`<label class="ck"><input type="checkbox" data-n="${k}"><span>${t}</span></label>`;
+ $('p-'+p).innerHTML=`<h1>${q.t}: ต้องให้ ATB ไหม</h1><p class="lead">${q.lead}</p><p class="newp"><b>หน้าใหม่:</b> แพทย์และเภสัชกรของ รพ. ยังไม่ได้ทบทวน</p><div class="two"><form onsubmit="return false">${[...q.g,['ใช้เลือกยา',NC]].map(([h,l])=>`<fieldset><legend>${h}</legend>${l.map(ck).join('')}</fieldset>`).join('')}<button type="button" class="ghost">ล้างข้อมูลผู้ป่วย</button><p class="small">ค่าที่ติ๊กไม่ถูกส่งออกไปที่ใด</p></form><div id="n-${p}" aria-live="polite"></div></div><button type="button" id="b-${p}" class="vbar"></button>`;
+ const f=$('p-'+p).querySelector('form'),all=[...f.querySelectorAll('input')];
+ f.addEventListener('change',e=>{const k=e.target.dataset.n;if(e.target.checked&&(k==='rp'||k==='rn'))all.forEach(b=>{if(b!==e.target&&(b.dataset.n==='rp'||b.dataset.n==='rn'))b.checked=false});NS[p]=Object.fromEntries(all.map(b=>[b.dataset.n,b.checked]));need(p)});
+ $('b-'+p).onclick=()=>$('n-'+p).scrollIntoView({block:'start'});
+ f.querySelector('button').onclick=()=>{all.forEach(b=>b.checked=false);NS[p]={};need(p)}}
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[data-syn]');if(a){$('syn').value=a.dataset.syn;pick()}});
+document.querySelectorAll('#side a[data-p]').forEach(a=>a.hidden=!OPEN.includes(a.dataset.p));
+
 /* ---------- ตารางไวยา ---------- */
 const GN=['AMP','AMC','CZO','CRO','CAZ','FEP','TZP','ETP','IPM','MEM','GEN','AMK','CIP','LVX','SXT','CST'],GP=['PEN','AMP','OXA','CRO','CLI','ERY','GEN','CIP','LVX','SXT','VAN','LNZ'];
 const DN={AMP:'Ampicillin',AMC:'Amoxi/clav',CZO:'Cefazolin',CRO:'Ceftriaxone',CAZ:'Ceftazidime',FEP:'Cefepime',TZP:'Pip/tazo',ETP:'Ertapenem',IPM:'Imipenem',MEM:'Meropenem',GEN:'Gentamicin',AMK:'Amikacin',CIP:'Ciprofloxacin',LVX:'Levofloxacin',SXT:'Co-trimoxazole',CST:'Colistin',PEN:'Penicillin',OXA:'Oxacillin',CLI:'Clindamycin',ERY:'Erythromycin',VAN:'Vancomycin',LNZ:'Linezolid'};
@@ -425,7 +500,7 @@ const form=()=>{const n=FL.filter(k=>FM[k]).length;
 const call=async p=>{let r;try{r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(p),redirect:'follow',credentials:'omit',referrerPolicy:'no-referrer'}).then(x=>x.json())}catch(e){throw{code:'NET',message:'ติดต่อระบบไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองใหม่'}}
  if(!r||!r.ok)throw{code:r&&r.code||'ERR',message:r&&r.error||'ระบบขัดข้อง ลองใหม่อีกครั้ง',data:r&&r.data};return r};
 const loadF=async()=>{if(!API)return;try{const r=await call({a:'form'});if(!A.t)setF(r)}catch(e){FST='err'}draw()};
-const draw=()=>{form();pick();table();trend();renal()};
+const draw=()=>{form();pick();table();trend();renal();for(const p in N)need(p)};
 
 /* ---------- Admin ---------- */
 const TK='rk-atb-admin',A={t:'',name:'',st:'mail',email:'',rid:'',ref:'',dr:{},list:null,msg:'',bad:false,busy:false};
@@ -472,13 +547,22 @@ const R=[['แนวทางเวชปฏิบัติการรักษ
 ['CDC Clinical Overview: Treatment of Melioidosis','https://www.cdc.gov/melioidosis/treatment'],
 ['Cumulative antibiogram ตามแนว CLSI M39 (review article)','https://pmc.ncbi.nlm.nih.gov/articles/PMC9580356'],
 ['CLSI aminoglycoside breakpoints ใหม่ ปี 2023 (review article)','https://pmc.ncbi.nlm.nih.gov/articles/PMC9969732'],
-['WHO AWaRe Antibiotic Book, infographics 2022: community-acquired pneumonia','']];
+['WHO AWaRe Antibiotic Book 2022: CAP, pharyngitis, sinusitis, bronchitis และ infectious diarrhea','https://www.who.int/publications/i/item/9789240062382'],
+['แนวปฏิบัติการดูแล Fresh Traumatic Wound เครือข่ายสาธารณสุข จ.สุราษฎร์ธานี ฉบับ ต.ค. 2565','https://www.fdasurat.com/document/43a47618af6eab2a8cd04da9a0049bf7.pdf'],
+['Antibiotic prophylaxis in injury: AAST Critical Care Committee consensus 2024','https://pmc.ncbi.nlm.nih.gov/articles/PMC11149135/'],
+['IDSA Clinical Practice Guidelines for Infectious Diarrhea 2017','https://pmc.ncbi.nlm.nih.gov/articles/PMC5850553'],
+['ACG Clinical Guideline: Acute Diarrheal Infections in Adults 2016','https://www.darmzentrum-bern.ch/fileadmin/darmzentrum/Education/Bible_Class/2022/Acute_Diarrheal_Infections/ACG_Guidelines_2016.pdf'],
+['แนวทางการใช้ยาปฏิชีวนะอย่างสมเหตุผล รพ.อ่างทอง (URI, acute diarrhea, fresh wound)','https://ath.moph.go.th/pharmacy/RDU_form.pdf'],
+['CDC Outpatient Clinical Care for Adults: sinusitis, bronchitis, common cold, pharyngitis','https://cdc.gov/antibiotic-use/hcp/clinical-care/adult-outpatient.html'],
+['CDC Clinical Guidance for Group A Streptococcal Pharyngitis','https://www.cdc.gov/group-a-strep/hcp/clinical-guidance/strep-throat.html'],
+['Antibiotics Smart Use สำหรับเภสัชกรชุมชน คณะเภสัชศาสตร์ มหาวิทยาลัยสงขลานครินทร์ 2560','https://www.pharmacy.psu.ac.th/images/rdu-eagle2018.pdf'],
+['CDC Clinical Guidance for Wound Management to Prevent Tetanus','https://www.cdc.gov/tetanus/hcp/clinical-guidance/index.html']];
 $('refs').innerHTML=R.map(r=>`<li>${r[1]?`<a href="${r[1]}" target="_blank" rel="noopener">${r[0]}</a>`:r[0]}</li>`).join('');
 
 /* ---------- เมนูและสถานะหน้า ---------- */
-const PG=['pick','antibiogram','renal','ptc','formulary','method','admin'];
+const PG=['pick',...OPEN,'antibiogram','renal','ptc','formulary','method','admin'];
 const go=()=>{let p=location.hash.slice(1);if(!PG.includes(p))p='pick';
- PG.forEach(x=>$('p-'+x).classList.toggle('on',x===p));
+ document.querySelectorAll('main>section').forEach(e=>e.classList.remove('on'));PG.forEach(x=>$('p-'+x).classList.toggle('on',x===p));
  document.querySelectorAll('#side a').forEach(a=>{const on=a.getAttribute('href')==='#'+p;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(on)$('barname').textContent=a.textContent});
  menu(false);if(p==='renal')renal();if(p==='admin'){adm();if(API&&A.t&&!A.name&&!A.busy)openA()}try{window.scrollTo(0,0)}catch(e){}};
 const menu=o=>{$('side').classList.toggle('open',o);$('shade').hidden=!o;$('menu').setAttribute('aria-expanded',o)};
@@ -493,7 +577,7 @@ $('f').addEventListener('input',()=>{pick();snap()});$('f').addEventListener('ch
 $('clr').onclick=()=>{for(const k of F){const e=$(k);if(k==='syn')continue;e.type==='checkbox'?e.checked=false:e.value=''}pick();snap()};
 $('ty').onchange=$('ts').onchange=()=>{table();snap()};$('to').onchange=()=>{trend();snap()};
 addEventListener('beforeunload',e=>{if(A.name&&chg().length)e.preventDefault()});
-const start=d=>{for(const k in d||{}){const e=$(k);if(e)e.type==='checkbox'?e.checked=!!d[k]:e.value=d[k]}pick();table();trend();form();ptc();go();loadF()};
+const start=d=>{for(const k in d||{}){const e=$(k);if(e)e.type==='checkbox'?e.checked=!!d[k]:e.value=d[k]}pick();table();trend();form();ptc();for(const p in N)need(p);go();loadF()};
 addEventListener('hashchange',go);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
