@@ -102,38 +102,38 @@ tr,.hb,.big,.sign{break-inside:avoid}h2,h3{break-after:avoid}.trk,.trk i,.c,.big
 <nav id="side" aria-label="เมนูหลัก">
   <div class="brand"><b>เลือก ATB</b><span>โรงพยาบาลร้องกวาง (beta)</span></div>
   <a href="#pick">เลือกยา</a>
-  <a href="#antibiogram">ตารางไวยา</a>
-  <a href="#renal">ขนาดยาตามไต</a>
+  <a href="#antibiogram">Antibiogram</a>
+  <a href="#renal">Renal dosing</a>
   <a href="#ptc">ข้อมูลสำหรับ PTC</a>
-  <a href="#formulary">บัญชียา รพ.</a>
-  <a href="#method">วิธีคิดและแหล่งอ้างอิง</a>
-  <div class="ver">รุ่น 0.2.1 beta<br>30 ธ.ค. 2569<br>ข้อมูลเชื้อ ม.ค. 2567 ถึง ส.ค. 2569</div>
+  <a href="#formulary">Hospital formulary</a>
+  <a href="#method">วิธีคิดและ references</a>
+  <div class="ver">รุ่น 0.3.0 beta<br>30 ธ.ค. 2569<br>Antibiogram ม.ค. 2567 ถึง ส.ค. 2569</div>
 </nav>
 <div id="shade" hidden></div>
 <main>
 
 <section id="p-pick">
-  <h1>เลือกยาปฏิชีวนะเบื้องต้น</h1>
-  <p class="lead">ใช้ระหว่างรอผลเพาะเชื้อในผู้ใหญ่ แอปช่วยรวบรวมข้อมูล แพทย์เป็นผู้ตัดสินใจและสั่งยา</p>
+  <h1>เลือก empiric antibiotic</h1>
+  <p class="lead">ใช้ระหว่างรอ culture result ในผู้ใหญ่ แอปช่วยรวบรวมข้อมูล แพทย์เป็นผู้ตัดสินใจและสั่งยา</p>
   <div class="two">
     <form id="f" onsubmit="return false">
-      <label for="syn">โรคที่สงสัย</label>
+      <label for="syn">Suspected diagnosis</label>
       <select id="syn"></select>
       <div class="g2">
         <div><label for="age">อายุ (ปี)</label><input id="age" inputmode="numeric" autocomplete="off"></div>
         <div><label for="sex">เพศ</label><select id="sex"><option value="">เลือก</option><option value="f">หญิง</option><option value="m">ชาย</option></select></div>
-        <div><label for="wt">น้ำหนัก (กก.)</label><input id="wt" inputmode="decimal" autocomplete="off"></div>
-        <div><label for="ht">ส่วนสูง (ซม.)</label><input id="ht" inputmode="decimal" autocomplete="off"></div>
+        <div><label for="wt">น้ำหนัก (kg)</label><input id="wt" inputmode="decimal" autocomplete="off"></div>
+        <div><label for="ht">ส่วนสูง (cm)</label><input id="ht" inputmode="decimal" autocomplete="off"></div>
         <div><label for="scr">Creatinine (mg/dL)</label><input id="scr" inputmode="decimal" autocomplete="off"></div>
-        <div id="pregbox"><label for="preg">ตั้งครรภ์</label><select id="preg"><option value="">ไม่ตั้งครรภ์</option><option value="1">ไตรมาส 1</option><option value="2">ไตรมาส 2</option><option value="3">ไตรมาส 3</option></select></div>
+        <div id="pregbox"><label for="preg">Pregnancy</label><select id="preg"><option value="">Not pregnant</option><option value="1">1st trimester</option><option value="2">2nd trimester</option><option value="3">3rd trimester</option></select></div>
       </div>
       <fieldset><legend>สิ่งที่เปลี่ยนการเลือกยา</legend>
         <label class="ck"><input type="checkbox" id="sep"><span>Sepsis หรือ septic shock</span></label>
-        <label class="ck"><input type="checkbox" id="mdr"><span>เคยพบเชื้อดื้อยาใน 3 เดือน เช่น ESBL</span></label>
-        <label class="ck"><input type="checkbox" id="pseu"><span>เสี่ยง Pseudomonas: hospital-acquired infection เพิ่งออกจากโรงพยาบาลไม่เกิน 3 เดือน เคยเพาะขึ้นใน 12 เดือน หรือ neutropenia</span></label>
-        <label class="ck"><input type="checkbox" id="ent"><span>เสี่ยง Enterococcus</span></label>
-        <label class="ck"><input type="checkbox" id="all"><span>แพ้ penicillin หรือ cephalosporin รุนแรง</span></label>
-        <label class="ck"><input type="checkbox" id="dia"><span>ฟอกไต หรือ AKI</span></label>
+        <label class="ck"><input type="checkbox" id="mdr"><span>เคยพบ resistant organism ใน 3 เดือน เช่น ESBL</span></label>
+        <label class="ck"><input type="checkbox" id="pseu"><span>Pseudomonas risk: hospital-acquired infection, discharge ไม่เกิน 3 เดือน, culture เคยขึ้นใน 12 เดือน หรือ neutropenia</span></label>
+        <label class="ck"><input type="checkbox" id="ent"><span>Enterococcus risk</span></label>
+        <label class="ck"><input type="checkbox" id="all"><span>Severe allergy ต่อ penicillin หรือ cephalosporin</span></label>
+        <label class="ck"><input type="checkbox" id="dia"><span>Dialysis หรือ AKI</span></label>
       </fieldset>
       <button type="button" class="ghost" id="clr">ล้างข้อมูลผู้ป่วย</button>
       <p class="small">ไม่ต้องใส่ชื่อหรือ HN ค่าที่กรอกไม่ถูกส่งออกไปที่ใด</p>
@@ -143,66 +143,66 @@ tr,.hb,.big,.sign{break-inside:avoid}h2,h3{break-after:avoid}.trk,.trk i,.c,.big
 </section>
 
 <section id="p-antibiogram">
-  <h1>ตารางไวยาของ รพ.ร้องกวาง</h1>
-  <p class="lead">ตัวเลขใหญ่คือร้อยละที่ไวต่อยา ตัวเลขเล็กคือจำนวนเชื้อที่ทดสอบ เลื่อนตารางไปทางขวาเพื่อดูยาที่เหลือ</p>
+  <h1>Antibiogram ของ รพ.ร้องกวาง</h1>
+  <p class="lead">ตัวเลขใหญ่คือ % susceptible ตัวเลขเล็กคือจำนวน isolates ที่ทดสอบ เลื่อนตารางไปทางขวาเพื่อดูยาที่เหลือ</p>
   <div class="tools"><div><label for="ty">ปี</label><select id="ty"><option value="2026">2569 (ม.ค. ถึง ส.ค.)</option><option value="2025">2568</option><option value="2024">2567</option></select></div>
-  <div><label for="ts">สิ่งส่งตรวจ</label><select id="ts"><option value="All">ทุกชนิด</option><option value="Urine">ปัสสาวะ</option><option value="Blood">เลือด</option><option value="Pus">หนอง</option></select></div></div>
-  <div class="key"><span class="c hi">90 ขึ้นไป</span><span class="c mi">70 ถึง 89</span><span class="c lo">ต่ำกว่า 70</span><span class="c few">ขอบประ: ทดสอบน้อยกว่า 30 เชื้อ</span><span class="c no">ไม่ใช้: ดื้อตามธรรมชาติหรือไม่เหมาะกับเชื้อนี้</span></div>
+  <div><label for="ts">Specimen</label><select id="ts"><option value="All">All specimens</option><option value="Urine">Urine</option><option value="Blood">Blood</option><option value="Pus">Pus</option></select></div></div>
+  <div class="key"><span class="c hi">90 ขึ้นไป</span><span class="c mi">70 ถึง 89</span><span class="c lo">ต่ำกว่า 70</span><span class="c few">ขอบประ: ทดสอบน้อยกว่า 30 isolates</span><span class="c no">ไม่ใช้: intrinsic resistance หรือไม่เหมาะกับเชื้อนี้</span></div>
   <div id="tab"></div>
-  <h2>เทียบ 3 ปีรายเชื้อ</h2>
-  <div class="tools"><div><label for="to">เชื้อ</label><select id="to"></select></div></div>
+  <h2>เทียบ 3 ปีตาม organism</h2>
+  <div class="tools"><div><label for="to">Organism</label><select id="to"></select></div></div>
   <div id="trend"></div>
 </section>
 
 <section id="p-renal">
-  <h1>ขนาดยาตามการทำงานของไต</h1>
-  <p class="lead">ผู้ใหญ่ที่ไม่ได้ฟอกไต ใช้ค่าที่กรอกในหน้าเลือกยา</p>
+  <h1>Renal dosing</h1>
+  <p class="lead">ผู้ใหญ่ที่ไม่ได้ทำ dialysis ใช้ค่าที่กรอกในหน้าเลือกยา</p>
   <div id="crbox"></div>
   <div id="dose"></div>
-  <p class="small">ขนาดหลักจากแนวทาง UTI ไทย 2568 <a href="#method">[1]</a> และการปรับตามไตจาก UCSF <a href="#method">[3]</a> ช่องที่เขียนว่าปรึกษาเภสัชกรคือแหล่งที่เปิดอ่านไม่มีขนาดให้ ไม่ใช่ว่าห้ามใช้</p>
+  <p class="small">Dose หลักจาก guideline UTI ไทย 2568 <a href="#method">[1]</a> และ renal dose adjustment จาก UCSF <a href="#method">[3]</a> ช่องที่เขียนว่าปรึกษาเภสัชกรคือแหล่งที่เปิดอ่านไม่มี dose ให้ ไม่ใช่ว่าห้ามใช้</p>
 </section>
 
 <section id="p-ptc"></section>
 
 <section id="p-formulary">
-  <h1>บัญชียา รพ.</h1>
-  <p class="lead">ยังไม่มีบัญชียาจริงในแอป เลือกสถานะเองได้ แล้วหน้าเลือกยาจะแสดงตาม</p>
+  <h1>Hospital formulary</h1>
+  <p class="lead">ยังไม่มี formulary จริงในแอป เลือกสถานะเองได้ แล้วหน้าเลือกยาจะแสดงตาม</p>
   <div id="form"></div>
   <div class="tools"><button type="button" id="cp">คัดลอกรายการ</button><button type="button" class="ghost" id="rs">ล้างสถานะ</button><span id="cpn" role="status"></span></div>
-  <p class="small">สถานะเก็บในเครื่องนี้เท่านั้น เครื่องอื่นไม่เห็น เมื่อได้บัญชียาที่เภสัชกรยืนยัน จะใส่เป็นค่าเริ่มต้นให้ทุกเครื่อง</p>
+  <p class="small">สถานะเก็บในเครื่องนี้เท่านั้น เครื่องอื่นไม่เห็น เมื่อได้ formulary ที่เภสัชกรยืนยัน จะใส่เป็นค่าเริ่มต้นให้ทุกเครื่อง</p>
 </section>
 
 <section id="p-method">
-  <h1>วิธีคิดและแหล่งอ้างอิง</h1>
-  <h2>ข้อมูลเชื้อของ รพ.</h2>
+  <h1>วิธีคิดและ references</h1>
+  <h2>Antibiogram ของ รพ.</h2>
   <ul>
-    <li><b>ปี 2567 และ 2568:</b> คัดลอกจากตาราง antibiogram ของ รพ. (PDF) 320 และ 313 เชื้อ ตรวจทาน 1,233 ช่องด้วยการอ่านสองวิธี ผลตรงกัน เอกสารไม่ได้ระบุว่านับเฉพาะเชื้อแรกของผู้ป่วยหรือไม่</li>
-    <li><b>ปี 2569:</b> นับใหม่จากผลเพาะเชื้อ 1 ม.ค. ถึง 31 ส.ค. ใช้เชื้อแรกของผู้ป่วยแต่ละคนต่อชนิดเชื้อ ได้ 174 เชื้อจาก 156 คน (ทั้งหมด 221 เชื้อ) ไม่รวมตัวอย่างคัดกรอง CRE</li>
-    <li><b>ร้อยละที่ไว:</b> นับเฉพาะผล S ไม่รวม I และ SDD</li>
-    <li><b>จำนวนน้อย:</b> น้อยกว่า 30 เชื้อแสดงเป็นขอบประ ไม่ควรใช้เรียงลำดับยา น้อยกว่า 5 ไม่แสดงค่า เพื่อไม่ให้ชี้ถึงผู้ป่วยรายใด</li>
+    <li><b>ปี 2567 และ 2568:</b> คัดลอกจากตาราง antibiogram ของ รพ. (PDF) 320 และ 313 isolates ตรวจทาน 1,233 ช่องด้วยการอ่านสองวิธี ผลตรงกัน เอกสารไม่ได้ระบุว่านับเฉพาะ first isolate ของผู้ป่วยหรือไม่</li>
+    <li><b>ปี 2569:</b> นับใหม่จาก culture result 1 ม.ค. ถึง 31 ส.ค. ใช้ first isolate ของผู้ป่วยแต่ละคนต่อ species ได้ 174 isolates จาก 156 คน (ทั้งหมด 221 isolates) ไม่รวม CRE screening</li>
+    <li><b>% susceptible:</b> นับเฉพาะผล S ไม่รวม I และ SDD</li>
+    <li><b>จำนวนน้อย:</b> น้อยกว่า 30 isolates แสดงเป็นขอบประ ไม่ควรใช้เรียงลำดับยา น้อยกว่า 5 ไม่แสดงค่า เพื่อไม่ให้ชี้ถึงผู้ป่วยรายใด</li>
     <li><b>เทียบข้ามปี:</b> ดูแนวโน้มได้ แต่ไม่นำมารวมกัน เพราะวิธีนับอาจต่างกัน <a href="#method">[8]</a></li>
-    <li><b>Cefazolin กับ E. coli:</b> ปี 2568 ไว 57% แต่ปี 2567 และ 2569 เป็น 0% จากเชื้อไม่ถึง 20 เชื้อ อาจเพราะใช้เกณฑ์คนละแบบระหว่างปัสสาวะกับสิ่งส่งตรวจอื่น ยังไม่ควรเทียบกัน</li>
-    <li><b>Amikacin ปี 2569:</b> ลดจาก 97% เหลือ 91% อาจเป็นเพราะเกณฑ์แปลผลใหม่ปี 2566 ที่เข้มขึ้น (ไวเมื่อ MIC ไม่เกิน 4 จากเดิม 16) <a href="#method">[9]</a> ต้องถามห้องแล็บว่าใช้เกณฑ์ใด</li>
+    <li><b>Cefazolin กับ E. coli:</b> ปี 2568 susceptible 57% แต่ปี 2567 และ 2569 เป็น 0% จากไม่ถึง 20 isolates อาจเพราะใช้ breakpoint คนละแบบระหว่าง urine กับ specimen อื่น ยังไม่ควรเทียบกัน</li>
+    <li><b>Amikacin ปี 2569:</b> ลดจาก 97% เหลือ 91% อาจเป็นเพราะ breakpoint ใหม่ปี 2566 ที่เข้มขึ้น (susceptible เมื่อ MIC ไม่เกิน 4 จากเดิม 16) <a href="#method">[9]</a> ต้องถาม lab ว่าใช้ breakpoint ใด</li>
   </ul>
-  <h2>โอกาสคลุมเชื้อ</h2>
-  <p>คือร้อยละของเชื้อก่อโรคทั้งหมดในสิ่งส่งตรวจนั้นที่คาดว่ายาตัวเดียวคลุมได้ คำนวณโดยถ่วงตามจำนวนเชื้อแต่ละชนิด แล้วใช้กติกานี้ ซึ่งต้องให้แพทย์และเภสัชกรรับรอง</p>
+  <h2>Estimated coverage</h2>
+  <p>คือ % ของ pathogens ทั้งหมดใน specimen นั้นที่คาดว่ายาตัวเดียว cover ได้ คำนวณโดยถ่วงตามจำนวน isolates แต่ละ species แล้วใช้กติกานี้ ซึ่งต้องให้แพทย์และเภสัชกรรับรอง</p>
   <ul>
-    <li>ไม่นับ coagulase negative staphylococci (มักปนเปื้อน) และ Neisseria gonorrhoeae</li>
-    <li>เชื้อที่ดื้อตามธรรมชาติหรือไม่ใช้ยานั้นรักษานับเป็นไม่คลุม เช่น Pseudomonas กับ ceftriaxone และ ertapenem, Enterococcus กับ cephalosporin, Enterobacter กับ AMC</li>
-    <li>MSSA นับว่าไวต่อ cefazolin, ceftriaxone, AMC, piperacillin/tazobactam และ carbapenem ส่วน MRSA นับว่าดื้อทั้งหมด</li>
-    <li>Streptococcus กลุ่ม A และ B และ S. suis นับว่าไวต่อ beta-lactam ยกเว้น ceftazidime</li>
-    <li>Carbapenem ปี 2567 และ 2568 ทดสอบเฉพาะบางเชื้อ ซึ่งมักเป็นเชื้อที่ดื้อกว่า ค่าที่ได้จึงอาจต่ำกว่าจริง</li>
-    <li>ไม่แสดงค่าเมื่อมีผลทดสอบไม่ถึงร้อยละ 80 ของเชื้อ</li>
+    <li>ไม่นับ coagulase negative staphylococci (มักเป็น contaminant) และ Neisseria gonorrhoeae</li>
+    <li>เชื้อที่มี intrinsic resistance หรือไม่ใช้ยานั้นรักษานับเป็นไม่ cover เช่น Pseudomonas กับ ceftriaxone และ ertapenem, Enterococcus กับ cephalosporin, Enterobacter กับ AMC</li>
+    <li>MSSA นับว่า susceptible ต่อ cefazolin, ceftriaxone, AMC, piperacillin/tazobactam และ carbapenem ส่วน MRSA นับว่า resistant ทั้งหมด</li>
+    <li>Group A และ group B Streptococcus และ S. suis นับว่า susceptible ต่อ beta-lactam ยกเว้น ceftazidime</li>
+    <li>Carbapenem ปี 2567 และ 2568 ทดสอบเฉพาะบาง isolates ซึ่งมักเป็นเชื้อที่ resistant กว่า ค่าที่ได้จึงอาจต่ำกว่าจริง</li>
+    <li>ไม่แสดงค่าเมื่อมีผล susceptibility ไม่ถึง 80% ของ isolates</li>
   </ul>
   <h2>ข้อจำกัดของข้อมูลต้นทาง</h2>
   <ul>
     <li>ข้อมูลปี 2569 ยังไม่มีผล co-trimoxazole, vancomycin, nitrofurantoin, fosfomycin และ colistin จะเติมเมื่อได้ข้อมูลครบ</li>
     <li>ปี 2567 และ 2568 นับตามปีปฏิทิน ม.ค. ถึง ธ.ค.</li>
-    <li>ค่ารวมทุกสิ่งส่งตรวจของเชื้อบางชนิดในปี 2567 และ 2568 คำนวณจากผลบวกของตารางแยกสิ่งส่งตรวจ</li>
+    <li>ค่ารวม all specimens ของบาง species ในปี 2567 และ 2568 คำนวณจากผลบวกของตารางแยก specimen</li>
   </ul>
   <h2>สิ่งที่แอปนี้ไม่ครอบคลุม</h2>
-  <p>เด็กและผู้ที่อายุต่ำกว่า 18 ปี ผู้ป่วยฟอกไต meningitis, intra-abdominal infection, bone and joint infection, infective endocarditis, TB, HAP/VAP, fungal infection และ viral infection ข้อความจำกัดการใช้ที่หัวหน้าจอเป็นคำเตือน ไม่ใช่ระบบป้องกันการเข้าถึง</p>
-  <h2>แหล่งอ้างอิง</h2>
+  <p>เด็กและผู้ที่อายุต่ำกว่า 18 ปี ผู้ป่วย dialysis, meningitis, intra-abdominal infection, bone and joint infection, infective endocarditis, TB, HAP/VAP, fungal infection และ viral infection ข้อความจำกัดการใช้ที่หัวหน้าจอเป็นคำเตือน ไม่ใช่ระบบป้องกันการเข้าถึง</p>
+  <h2>References</h2>
   <ol id="refs"></ol>
 </section>
 </main></div>
@@ -210,93 +210,93 @@ tr,.hb,.big,.sign{break-inside:avoid}h2,h3{break-after:avoid}.trk,.trk i,.c,.big
 {
 const $=i=>document.getElementById(i), DB={"T":{"2024|All":{"N":320,"oth":36,"o":{"Escherichia coli":{"n":147,"d":{"AMP":[26,131,20],"AMC":[117,143,82],"TZP":[139,146,95],"CZO":[0,14,0],"CAZ":[15,16,94],"CRO":[85,145,59],"ETP":[64,64,100],"IPM":[64,64,100],"MEM":[64,64,100],"CIP":[48,145,33],"LVX":[4,14,29],"AMK":[142,147,97],"GEN":[97,131,74],"SXT":[64,132,48]}},"Staphylococcus aureus (MSSA)":{"n":30,"d":{"OXA":[29,29,100],"CIP":[30,30,100],"GEN":[30,30,100],"VAN":[24,24,100],"CLI":[28,30,93],"ERY":[28,30,93],"SXT":[30,30,100]}},"Klebsiella pneumoniae":{"n":21,"d":{"AMP":[0,19,0],"AMC":[15,21,71],"TZP":[20,21,95],"CAZ":0,"CRO":[14,21,67],"ETP":[6,7,86],"IPM":[6,7,86],"MEM":[6,7,86],"CIP":[10,21,48],"LVX":0,"AMK":[20,21,95],"GEN":[14,19,74],"SXT":[12,19,63]}},"Staphylococcus, coagulase negative":{"n":16,"d":{"OXA":[12,16,75],"CIP":[13,16,81],"GEN":[16,16,100],"VAN":[14,14,100],"CLI":[10,15,67],"ERY":[9,16,56],"SXT":[15,16,94]}},"Enterobacter cloacae":{"n":13,"d":{"AMC":[0,13,0],"TZP":[10,13,77],"CAZ":0,"CRO":[10,13,77],"ETP":0,"IPM":0,"MEM":0,"CIP":[11,12,92],"LVX":[5,5,100],"AMK":[13,13,100],"GEN":[6,7,86],"SXT":[7,8,88],"CST":0}},"Pseudomonas aeruginosa":{"n":13,"d":{"TZP":[6,12,50],"CAZ":[7,13,54],"ETP":0,"IPM":[2,6,33],"MEM":[2,6,33],"CIP":[8,11,73],"LVX":[9,13,69],"AMK":0,"CST":0}},"Proteus mirabilis":{"n":9,"d":{"AMP":[5,8,62],"AMC":[5,9,56],"TZP":[9,9,100],"CAZ":0,"CRO":[9,9,100],"CIP":[8,9,89],"LVX":0,"AMK":[9,9,100],"GEN":[6,7,86],"SXT":[6,8,75]}},"Salmonella spp.":{"n":8,"d":{"AMP":[4,8,50],"AMC":[6,7,86],"CRO":[4,6,67],"IPM":0,"MEM":0,"CIP":[3,6,50],"AMK":[0,5,0],"GEN":[0,5,0],"SXT":[4,6,67]}},"Enterococcus faecalis":{"n":8,"d":{"AMP":[8,8,100],"CIP":[2,6,33],"VAN":[8,8,100],"ERY":[1,8,12]}},"Acinetobacter baumannii complex":{"n":7,"d":{"TZP":[4,6,67],"CAZ":[3,6,50],"CRO":[1,7,14],"IPM":0,"MEM":0,"CIP":[4,6,67],"LVX":[3,6,50],"AMK":0,"GEN":0,"CST":0}},"Streptococcus agalactiae":{"n":7,"d":{"AMP":[7,7,100],"CRO":[7,7,100],"LVX":[7,7,100],"VAN":[6,6,100],"CLI":[4,7,57],"ERY":[4,7,57],"SXT":[5,6,83]}},"Staphylococcus aureus (MRSA)":{"n":5,"d":{"OXA":[0,5,0],"CIP":[4,5,80],"GEN":[4,5,80],"VAN":0,"CLI":[4,5,80],"ERY":[4,5,80],"SXT":[4,5,80]}}}},"2024|Blood":{"N":86,"oth":20,"o":{"Escherichia coli":{"n":42,"d":{"AMP":[5,37,14],"AMC":[36,41,88],"TZP":[41,41,100],"CZO":[0,11,0],"CAZ":0,"CRO":[26,42,62],"ETP":[18,18,100],"IPM":[18,18,100],"MEM":[18,18,100],"CIP":[13,42,31],"LVX":0,"AMK":[42,42,100],"GEN":[30,38,79],"SXT":[22,39,56]}},"Staphylococcus, coagulase negative":{"n":8,"d":{"OXA":[5,8,62],"CIP":[5,8,62],"GEN":[8,8,100],"VAN":[6,6,100],"CLI":[5,7,71],"ERY":[5,8,62],"SXT":[7,8,88]}},"Staphylococcus aureus (MSSA)":{"n":6,"d":{"OXA":[6,6,100],"CIP":[6,6,100],"GEN":[6,6,100],"VAN":[6,6,100],"CLI":[6,6,100],"ERY":[6,6,100],"SXT":[6,6,100]}},"Klebsiella pneumoniae":{"n":5,"d":{"AMP":0,"AMC":[5,5,100],"TZP":[5,5,100],"CAZ":0,"CRO":[5,5,100],"CIP":[4,5,80],"AMK":[5,5,100],"GEN":0,"SXT":0}},"Streptococcus agalactiae":{"n":5,"d":{"AMP":[5,5,100],"CRO":[5,5,100],"LVX":[5,5,100],"VAN":[5,5,100],"CLI":[2,5,40],"ERY":[2,5,40],"SXT":[4,5,80]}}}},"2024|Urine":{"N":142,"oth":22,"o":{"Escherichia coli":{"n":96,"d":{"AMP":[18,86,21],"AMC":[74,93,80],"TZP":[90,96,94],"CAZ":[9,10,90],"CRO":[55,96,57],"ETP":[43,43,100],"IPM":[43,43,100],"MEM":[43,43,100],"CIP":[30,94,32],"LVX":[2,11,18],"AMK":[91,96,95],"GEN":[60,85,71],"SXT":[38,85,45],"CST":0}},"Klebsiella pneumoniae":{"n":11,"d":{"AMP":[0,11,0],"AMC":[5,11,46],"TZP":[10,11,90],"CAZ":0,"CRO":[5,11,46],"ETP":[5,6,83],"IPM":[5,6,83],"MEM":[5,6,83],"CIP":[3,11,27],"LVX":0,"AMK":[10,11,90],"GEN":[6,9,67],"SXT":[4,10,40]}},"Pseudomonas aeruginosa":{"n":8,"d":{"TZP":[3,7,43],"CAZ":[4,8,50],"IPM":0,"MEM":0,"CIP":[5,8,62],"LVX":[5,8,62],"CST":0}},"Enterococcus faecalis":{"n":5,"d":{"AMP":[5,5,100],"CIP":0,"VAN":[5,5,100],"ERY":[1,5,20]}}}},"2024|Pus":{"N":88,"oth":32,"o":{"Staphylococcus aureus (MSSA)":{"n":22,"d":{"OXA":[21,21,100],"CIP":[22,22,100],"GEN":[22,22,100],"VAN":[18,18,100],"CLI":[20,22,91],"ERY":[20,22,91],"SXT":[22,22,100]}},"Enterobacter cloacae":{"n":9,"d":{"AMC":[0,9,0],"TZP":[9,9,100],"CAZ":0,"CRO":[9,9,100],"ETP":0,"IPM":0,"MEM":0,"CIP":[8,8,100],"LVX":0,"AMK":[9,9,100],"GEN":[5,5,100],"SXT":[5,5,100]}},"Escherichia coli":{"n":8,"d":{"AMP":[3,7,43],"AMC":[6,8,75],"TZP":[7,8,88],"CZO":0,"CAZ":0,"CRO":[4,6,67],"ETP":0,"IPM":0,"MEM":0,"CIP":[5,8,62],"LVX":0,"AMK":[8,8,100],"GEN":[7,7,100],"SXT":[4,7,57]}},"Staphylococcus, coagulase negative":{"n":7,"d":{"OXA":[7,7,100],"CIP":[7,7,100],"GEN":[7,7,100],"VAN":[7,7,100],"CLI":[5,7,71],"ERY":[4,7,57],"SXT":[7,7,100]}},"Klebsiella pneumoniae":{"n":5,"d":{"AMP":0,"AMC":[5,5,100],"TZP":[5,5,100],"CRO":[4,5,80],"ETP":0,"IPM":0,"MEM":0,"CIP":[3,5,60],"AMK":[5,5,100],"GEN":[4,5,80],"SXT":[4,5,80]}},"Proteus mirabilis":{"n":5,"d":{"AMP":[3,5,60],"AMC":[2,5,40],"TZP":[5,5,100],"CRO":[5,5,100],"CIP":[4,5,80],"AMK":[5,5,100],"GEN":[4,5,80],"SXT":[3,5,60],"CST":0}}}},"2025|All":{"N":313,"oth":26,"o":{"Escherichia coli":{"n":155,"d":{"AMP":[23,134,17],"AMC":[138,155,89],"TZP":[151,154,98],"CZO":[46,82,57],"CAZ":[27,32,84],"CRO":[88,155,57],"ETP":[75,76,99],"IPM":[75,76,99],"MEM":[75,76,99],"CIP":[51,155,33],"LVX":[8,30,27],"AMK":[148,153,97],"GEN":[97,127,76],"SXT":[68,125,54],"CST":[4,6,67]}},"Klebsiella pneumoniae":{"n":29,"d":{"AMP":[1,28,4],"AMC":[28,29,97],"TZP":[28,29,97],"CZO":[9,20,45],"CAZ":0,"CRO":[19,28,68],"ETP":[10,11,91],"IPM":[10,11,91],"MEM":[10,11,91],"CIP":[22,29,76],"AMK":[28,28,100],"GEN":[24,27,89],"SXT":[20,27,74],"CST":0}},"Staphylococcus aureus (MSSA)":{"n":26,"d":{"OXA":[26,26,100],"CIP":[26,26,100],"GEN":[26,26,100],"VAN":[8,8,100],"CLI":[25,25,100],"ERY":[26,26,100],"SXT":[25,26,96]}},"Enterococcus faecalis":{"n":17,"d":{"AMP":[17,17,100],"CIP":[3,17,18],"GEN":[2,13,15],"VAN":[7,7,100],"ERY":[2,16,12]},"fix":1},"Staphylococcus, coagulase negative":{"n":14,"d":{"OXA":[8,14,57],"CIP":[11,14,79],"GEN":[10,12,83],"VAN":[10,10,100],"CLI":[11,14,79],"ERY":[10,14,71],"SXT":[9,14,64]}},"Pseudomonas aeruginosa":{"n":12,"d":{"TZP":[10,12,83],"CAZ":[11,12,92],"IPM":0,"AMK":[12,12,100],"GEN":[11,12,92],"CST":0}},"Streptococcus pyogenes":{"n":12,"d":{"AMP":[12,12,100],"CRO":[12,12,100],"LVX":[10,11,91],"AMK":0,"VAN":[6,6,100],"CLI":[12,12,100],"ERY":[9,12,75],"SXT":[11,11,100]}},"Proteus mirabilis":{"n":9,"d":{"AMP":[3,8,38],"AMC":[8,9,89],"TZP":[9,9,100],"CAZ":0,"CRO":[8,9,89],"ETP":0,"IPM":0,"MEM":0,"CIP":[6,8,75],"LVX":0,"AMK":[9,9,100],"GEN":[6,8,75],"SXT":[2,8,25],"CST":0}},"Acinetobacter baumannii complex":{"n":8,"d":{"TZP":[4,8,50],"CAZ":[4,5,80],"CRO":[3,8,38],"IPM":0,"MEM":0,"CIP":[3,7,43],"LVX":[3,5,60],"AMK":0,"GEN":0,"SXT":0,"CST":0}},"Streptococcus agalactiae":{"n":5,"d":{"AMP":0,"CRO":[5,5,100],"LVX":[5,5,100],"VAN":0,"CLI":[5,5,100],"ERY":[5,5,100],"SXT":[5,5,100]}}}},"2025|Blood":{"N":64,"oth":15,"o":{"Escherichia coli":{"n":34,"d":{"AMP":[5,25,20],"AMC":[32,34,94],"TZP":[34,34,100],"CZO":[12,19,63],"CAZ":[8,8,100],"CRO":[22,34,65],"ETP":[16,16,100],"IPM":[16,16,100],"MEM":[16,16,100],"CIP":[19,34,56],"LVX":[1,9,11],"AMK":[33,34,97],"GEN":[22,27,81],"SXT":[14,25,56],"CST":0}},"Klebsiella pneumoniae":{"n":8,"d":{"AMP":[0,7,0],"AMC":[7,8,88],"TZP":[7,8,88],"CZO":0,"CAZ":0,"CRO":[6,8,75],"ETP":0,"IPM":0,"MEM":0,"CIP":[7,8,88],"AMK":[7,7,100],"GEN":[6,6,100],"SXT":[6,7,86]}},"Staphylococcus aureus (MSSA)":{"n":7,"d":{"OXA":[7,7,100],"CIP":[7,7,100],"GEN":[7,7,100],"CLI":[7,7,100],"ERY":[7,7,100],"SXT":[7,7,100]}}}},"2025|Urine":{"N":139,"oth":19,"o":{"Escherichia coli":{"n":98,"d":{"AMP":[15,87,17],"AMC":[86,98,88],"TZP":[95,98,97],"CZO":[29,48,60],"CAZ":[17,22,77],"CRO":[54,98,55],"ETP":[49,49,100],"IPM":[49,49,100],"MEM":[49,49,100],"CIP":[22,98,22],"LVX":[6,19,32],"AMK":[93,96,97],"GEN":[61,79,77],"SXT":[40,79,51],"CST":0}},"Enterococcus faecalis":{"n":12,"d":{"AMP":[12,12,100],"CIP":[1,12,8],"GEN":[0,10,0],"VAN":[6,6,100],"ERY":[1,11,9]}},"Klebsiella pneumoniae":{"n":10,"d":{"AMP":[1,10,10],"AMC":[10,10,100],"TZP":[10,10,100],"CZO":[3,7,43],"CRO":[5,9,56],"ETP":[6,6,100],"IPM":[6,6,100],"MEM":[6,6,100],"CIP":[4,10,40],"AMK":[10,10,100],"GEN":[8,10,80],"SXT":[5,9,56]}}}},"2025|Pus":{"N":100,"oth":18,"o":{"Escherichia coli":{"n":21,"d":{"AMP":[3,20,15],"AMC":[18,21,86],"TZP":[20,21,95],"CZO":[6,14,43],"CAZ":0,"CRO":[12,21,57],"ETP":[8,9,89],"IPM":[8,9,89],"MEM":[8,9,89],"CIP":[10,21,48],"LVX":0,"AMK":[20,21,95],"GEN":[13,19,68],"SXT":[13,19,68],"CST":0}},"Staphylococcus aureus (MSSA)":{"n":15,"d":{"OXA":[15,15,100],"CIP":[15,15,100],"GEN":[15,15,100],"VAN":[5,5,100],"CLI":[14,14,100],"ERY":[15,15,100],"SXT":[14,15,93]}},"Klebsiella pneumoniae":{"n":10,"d":{"AMP":[0,10,0],"AMC":[10,10,100],"TZP":[10,10,100],"CZO":[5,9,56],"CRO":[8,10,80],"ETP":0,"IPM":0,"MEM":0,"CIP":[9,10,90],"AMK":[10,10,100],"GEN":[9,10,90],"SXT":[8,10,80]}},"Pseudomonas aeruginosa":{"n":9,"d":{"TZP":[7,9,78],"CAZ":[8,9,89],"IPM":0,"AMK":[9,9,100],"GEN":[8,9,89],"CST":0}},"Staphylococcus, coagulase negative":{"n":9,"d":{"OXA":[5,9,56],"CIP":[7,9,78],"GEN":[8,8,100],"VAN":[6,6,100],"CLI":[6,9,67],"ERY":[5,9,56],"SXT":[5,9,56]}},"Streptococcus pyogenes":{"n":8,"d":{"AMP":[8,8,100],"CRO":[8,8,100],"LVX":[6,7,86],"AMK":0,"VAN":[5,5,100],"CLI":[8,8,100],"ERY":[6,8,75],"SXT":[7,7,100]}},"Acinetobacter baumannii complex":{"n":5,"d":{"TZP":[2,5,40],"CAZ":0,"CRO":[2,5,40],"IPM":0,"MEM":0,"CIP":[3,5,60],"LVX":0,"AMK":0,"GEN":0,"SXT":0,"CST":0}},"Proteus mirabilis":{"n":5,"d":{"AMP":[2,5,40],"AMC":[4,5,80],"TZP":[5,5,100],"CRO":[4,5,80],"ETP":0,"IPM":0,"MEM":0,"CIP":[4,5,80],"AMK":[5,5,100],"GEN":[4,5,80],"SXT":[2,5,40],"CST":0}}}},"2026|All":{"N":174,"oth":41,"o":{"Escherichia coli":{"n":89,"d":{"AMP":[14,67,21],"AMC":[77,89,87],"TZP":[86,88,98],"CXM":[42,67,63],"CXA":[42,67,63],"CRO":[55,89,62],"FEP":[66,89,74],"ETP":[89,89,100],"IPM":[89,89,100],"MEM":[89,89,100],"AMK":[81,89,91],"GEN":[46,67,69],"CIP":[32,88,36],"CZO":[0,16,0],"CZU":[24,41,59],"CAZ":[17,22,77],"DOR":[22,22,100],"LVX":[3,22,14]}},"Staphylococcus aureus (MSSA)":{"n":16,"d":{"PEN":[2,16,12],"OXA":[16,16,100],"GEN":[16,16,100],"CIP":[16,16,100],"MXF":[16,16,100],"ERY":[16,16,100],"CLI":[16,16,100],"LNZ":[16,16,100]}},"Proteus mirabilis":{"n":9,"d":{"AMP":[3,7,43],"AMC":[6,9,67],"TZP":[8,9,89],"CXM":[5,7,71],"CXA":[3,7,43],"CRO":[6,9,67],"FEP":[7,9,78],"ETP":[9,9,100],"IPM":[0,9,0],"MEM":[9,9,100],"AMK":[8,9,89],"GEN":[4,7,57],"CIP":[6,9,67],"CZU":0,"CZO":0,"CAZ":0,"LVX":0}},"Enterobacter cloacae":{"n":8,"d":{"AMC":[0,8,0],"TZP":[6,8,75],"CXM":0,"CXA":0,"CRO":[5,8,62],"FEP":[7,8,88],"ETP":[8,8,100],"IPM":[7,8,88],"MEM":[8,8,100],"AMK":[7,8,88],"GEN":0,"CIP":[5,8,62],"CAZ":[4,5,80],"DOR":[5,5,100],"LVX":[3,5,60]}},"Klebsiella pneumoniae":{"n":6,"d":{"AMP":[0,6,0],"AMC":[4,6,67],"TZP":[4,6,67],"CXM":[3,6,50],"CXA":[3,6,50],"CRO":[3,6,50],"FEP":[4,6,67],"ETP":[5,6,83],"IPM":[5,6,83],"MEM":[5,6,83],"AMK":[6,6,100],"GEN":[4,6,67],"CIP":[3,6,50],"CZO":0,"CZU":0}},"Enterococcus faecalis":{"n":5,"d":{"AMP":[5,5,100],"SHL":0,"CIP":[1,5,20],"ERY":[2,5,40],"LNZ":[5,5,100]}}}},"2026|Blood":{"N":35,"oth":17,"o":{"Escherichia coli":{"n":18,"d":{"AMP":[4,15,27],"AMC":[15,18,83],"TZP":[17,18,94],"CZO":[0,13,0],"CXM":[9,15,60],"CXA":[9,15,60],"CRO":[11,18,61],"FEP":[13,18,72],"ETP":[18,18,100],"IPM":[18,18,100],"MEM":[18,18,100],"AMK":[16,18,89],"GEN":[10,15,67],"CIP":[7,18,39],"CAZ":0,"DOR":0,"LVX":0}}}},"2026|Urine":{"N":96,"oth":15,"o":{"Escherichia coli":{"n":71,"d":{"AMP":[8,52,15],"AMC":[60,71,85],"TZP":[69,71,97],"CXM":[30,52,58],"CXA":[30,52,58],"CRO":[41,71,58],"FEP":[49,71,69],"ETP":[71,71,100],"IPM":[71,71,100],"MEM":[71,71,100],"AMK":[63,71,89],"GEN":[36,52,69],"CIP":[23,71,32],"CZU":[26,44,59],"CAZ":[14,19,74],"DOR":[19,19,100],"LVX":[3,19,16]}},"Proteus mirabilis":{"n":5,"d":{"AMP":[2,5,40],"AMC":[4,5,80],"TZP":[4,5,80],"CXM":[4,5,80],"CXA":[2,5,40],"CRO":[4,5,80],"FEP":[5,5,100],"ETP":[5,5,100],"IPM":[0,5,0],"MEM":[5,5,100],"AMK":[4,5,80],"GEN":[3,5,60],"CIP":[3,5,60],"CZU":0}},"Enterococcus faecalis":{"n":5,"d":{"AMP":[5,5,100],"SHL":0,"CIP":[1,5,20],"ERY":[2,5,40],"LNZ":[5,5,100]}}}},"2026|Pus":{"N":49,"oth":29,"o":{"Staphylococcus aureus (MSSA)":{"n":13,"d":{"PEN":[2,13,15],"OXA":[13,13,100],"GEN":[13,13,100],"CIP":[13,13,100],"MXF":[13,13,100],"ERY":[13,13,100],"CLI":[13,13,100],"LNZ":[13,13,100]}},"Escherichia coli":{"n":7,"d":{"AMC":[6,7,86],"CRO":[5,7,71],"CAZ":0,"FEP":[6,7,86],"DOR":0,"ETP":[7,7,100],"IPM":[7,7,100],"MEM":[7,7,100],"AMK":[7,7,100],"LVX":0,"TZP":[6,6,100],"CIP":[3,6,50],"AMP":0,"CXM":0,"CXA":0,"GEN":0,"CZO":0}}}},"2026all|All":{"N":221,"oth":35,"o":{"Escherichia coli":{"n":119,"d":{"AMP":[19,89,21],"AMC":[101,119,85],"TZP":[115,118,97],"CZO":[0,31,0],"CXM":[52,89,58],"CXA":[52,89,58],"CRO":[68,119,57],"FEP":[84,119,71],"ETP":[119,119,100],"IPM":[119,119,100],"MEM":[119,119,100],"AMK":[107,119,90],"GEN":[59,89,66],"CIP":[39,118,33],"CZU":[26,45,58],"CAZ":[22,30,73],"DOR":[30,30,100],"LVX":[3,30,10]}},"Staphylococcus aureus (MSSA)":{"n":18,"d":{"PEN":[2,18,11],"OXA":[18,18,100],"GEN":[18,18,100],"CIP":[18,18,100],"MXF":[18,18,100],"ERY":[18,18,100],"CLI":[18,18,100],"LNZ":[18,18,100]}},"Proteus mirabilis":{"n":10,"d":{"AMP":[3,7,43],"AMC":[7,10,70],"TZP":[9,10,90],"CXM":[5,7,71],"CXA":[3,7,43],"CRO":[6,10,60],"FEP":[7,10,70],"ETP":[10,10,100],"IPM":[0,10,0],"MEM":[10,10,100],"AMK":[9,10,90],"GEN":[4,7,57],"CIP":[6,10,60],"CZU":0,"CZO":0,"CAZ":0,"LVX":0}},"Klebsiella pneumoniae":{"n":8,"d":{"AMP":[0,8,0],"AMC":[5,8,62],"TZP":[5,8,62],"CXM":[4,8,50],"CXA":[4,8,50],"CRO":[4,8,50],"FEP":[5,8,62],"ETP":[6,8,75],"IPM":[6,8,75],"MEM":[6,8,75],"AMK":[8,8,100],"GEN":[5,8,62],"CIP":[4,8,50],"CZO":0,"CZU":0}},"Enterobacter cloacae":{"n":8,"d":{"AMC":[0,8,0],"TZP":[6,8,75],"CXM":0,"CXA":0,"CRO":[5,8,62],"FEP":[7,8,88],"ETP":[8,8,100],"IPM":[7,8,88],"MEM":[8,8,100],"AMK":[7,8,88],"GEN":0,"CIP":[5,8,62],"CAZ":[4,5,80],"DOR":[5,5,100],"LVX":[3,5,60]}},"Salmonella spp.":{"n":7,"d":{"AMC":[7,7,100],"CRO":[7,7,100],"CAZ":0,"FEP":0,"DOR":[5,5,100],"IPM":[6,7,86],"MEM":[7,7,100],"AMK":[0,7,0],"AMP":0,"CIP":0,"CTX":0,"CXM":0,"GEN":0}},"Streptococcus agalactiae":{"n":6,"d":{"PEN":[6,6,100],"AMP":[6,6,100],"CRO":[6,6,100],"CTX":[6,6,100],"MXF":[6,6,100],"LVX":[6,6,100],"ERY":[6,6,100],"CLI":[6,6,100],"LNZ":[6,6,100]}},"Enterococcus faecalis":{"n":5,"d":{"AMP":[5,5,100],"SHL":0,"CIP":[1,5,20],"ERY":[2,5,40],"LNZ":[5,5,100]}},"Staphylococcus, coagulase negative":{"n":5,"d":{"PEN":[1,5,20],"OXA":[2,5,40],"GEN":[4,5,80],"CIP":[4,5,80],"MXF":[4,5,80],"ERY":[2,5,40],"CLI":[2,5,40],"LNZ":[5,5,100]}}}}},"C":{"2024|Urine":{"AMC":[67,141],"CZO":[null,141],"CRO":[52,141],"CAZ":[null,141],"TZP":[86,141],"ETP":[85,141],"CARB":[92,141],"GEN":[68,141],"AMK":[89,141],"CIP":[37,141],"SXT":[45,141],"CLOX":[1,141],"CLI":[1,141]},"2024|Blood":{"AMC":[89,78],"CZO":[null,78],"CRO":[71,78],"CAZ":[null,78],"TZP":[96,78],"ETP":[92,78],"CARB":[96,78],"GEN":[61,78],"AMK":[70,78],"CIP":[37,78],"SXT":[52,78],"CLOX":[22,78],"CLI":[12,78]},"2024|Pus":{"AMC":[55,79],"CZO":[null,79],"CRO":[80,79],"CAZ":[null,79],"TZP":[92,79],"ETP":[80,79],"CARB":[null,79],"GEN":[85,79],"AMK":[null,79],"CIP":[82,79],"SXT":[76,79],"CLOX":[33,79],"CLI":[35,79]},"2025|Urine":{"AMC":[83,137],"CZO":[null,137],"CRO":[50,137],"CAZ":[null,137],"TZP":[95,137],"ETP":[84,137],"CARB":[96,137],"GEN":[67,137],"AMK":[85,137],"CIP":[24,137],"SXT":[43,137],"CLOX":[2,137],"CLI":[2,137]},"2025|Blood":{"AMC":[93,62],"CZO":[66,62],"CRO":[69,62],"CAZ":[null,62],"TZP":[92,62],"ETP":[85,62],"CARB":[93,62],"GEN":[70,62],"AMK":[78,62],"CIP":[55,62],"SXT":[58,62],"CLOX":[20,62],"CLI":[18,62]},"2025|Pus":{"AMC":[68,91],"CZO":[47,91],"CRO":[68,91],"CAZ":[null,91],"TZP":[92,91],"ETP":[77,91],"CARB":[90,91],"GEN":[74,91],"AMK":[null,91],"CIP":[65,91],"SXT":[60,91],"CLOX":[28,91],"CLI":[28,91]},"2026|Urine":{"AMC":[78,96],"CZO":[null,96],"CRO":[55,96],"CAZ":[null,96],"TZP":[93,96],"ETP":[93,96],"CARB":[98,96],"GEN":[64,96],"AMK":[82,96],"CIP":[32,96],"SXT":[null,96],"CLOX":[2,96],"CLI":[2,96]},"2026|Blood":{"AMC":[84,34],"CZO":[16,34],"CRO":[70,34],"CAZ":[null,34],"TZP":[90,34],"ETP":[93,34],"CARB":[100,34],"GEN":[50,34],"AMK":[62,34],"CIP":[40,34],"SXT":[null,34],"CLOX":[16,34],"CLI":[12,34]},"2026|Pus":{"AMC":[70,44],"CZO":[null,44],"CRO":[81,44],"CAZ":[null,44],"TZP":[88,44],"ETP":[90,44],"CARB":[88,44],"GEN":[80,44],"AMK":[null,44],"CIP":[80,44],"SXT":[null,44],"CLOX":[38,44],"CLI":[36,44]}}}, T=DB.T, C=DB.C;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const YR={2024:'2567',2025:'2568',2026:'2569'}, SP={All:'ทุกสิ่งส่งตรวจ',Urine:'ปัสสาวะ',Blood:'เลือด',Pus:'หนอง'};
-const ref=(...n)=>n.map(x=>`<a href="#method" title="ดูแหล่งอ้างอิง">[${x}]</a>`).join(' ');
+const YR={2024:'2567',2025:'2568',2026:'2569'}, SP={All:'all specimens',Urine:'urine',Blood:'blood',Pus:'pus'};
+const ref=(...n)=>n.map(x=>`<a href="#method" title="ดู reference">[${x}]</a>`).join(' ');
 const wilson=(s,n)=>{const z=1.96,p=s/n,d=1+z*z/n,c=p+z*z/(2*n),h=z*Math.sqrt(p*(1-p)/n+z*z/(4*n*n));return[Math.round(100*(c-h)/d),Math.round(100*(c+h)/d)]};
 const bin=p=>p>=90?'hi':p>=70?'mi':'lo';
 
 /* ---------- ยา ----------
  b = ช่วง CrCl [ต่ำสุด (จำนวนเต็ม), ขนาด] เรียงจากไตดีไปไตแย่; k = รหัสที่ใช้ดูข้อมูลเชื้อ */
 const ASK='ปรึกษาเภสัชกร';
-const OD=(mg)=>[[60,`${mg} ทุก 24 ชม.`],[40,`${mg} ทุก 36 ชม.`],[21,`${mg} ทุก 48 ชม.`],[0,`ไม่ใช้แบบให้ห่าง ${ASK}`]];
+const OD=(mg)=>[[60,`${mg} q24h`],[40,`${mg} q36h`],[21,`${mg} q48h`],[0,`ไม่ใช้ extended-interval dosing ${ASK}`]];
 const D={
- NIT:{n:'Nitrofurantoin (กิน)',b:[[30,'ชนิด macrocrystal/monohydrate 100 มก. วันละ 2 ครั้ง หรือ microcrystal 100 มก. วันละ 4 ครั้ง'],[0,'หลีกเลี่ยง']],r:[1,3],t:'ใช้กับ cystitis เท่านั้น'},
- FOS:{n:'Fosfomycin trometamol (กิน)',b:[[10,'3 กรัม ครั้งเดียว'],[0,'หลีกเลี่ยง']],r:[1],t:'ใช้กับ cystitis เท่านั้น'},
- AMCp:{n:'Amoxicillin/clavulanate (กิน)',k:'AMC',beta:1,b:[[30,'1 กรัม (875/125) วันละ 2 ครั้ง'],[10,'500/125 มก. วันละ 2 ครั้ง'],[0,'500/125 มก. วันละครั้ง']],r:[1,3]},
- AMCi:{n:'Amoxicillin/clavulanate (ฉีด)',k:'AMC',beta:1,b:[[60,'1.2 กรัม ทุก 8 ชม.'],[0,ASK]],r:[1]},
- AMX:{n:'Amoxicillin (กิน)',beta:1,b:[[30,'1 กรัม ทุก 8 ชม.'],[10,'1 กรัม ทุก 12 ชม.'],[0,'500 มก. ทุก 12 ชม.']],r:[10,3],t:'ขนาดสำหรับ CAP'},
- CFX:{n:'Cefixime (กิน)',beta:1,b:[[60,'400 มก. วันละ 1 ถึง 2 ครั้ง'],[0,ASK]],r:[1]},
- CZO:{n:'Cefazolin (ฉีด)',k:'CZO',beta:1,b:[[30,'1 กรัม ทุก 8 ชม.'],[10,'1 กรัม ทุก 12 ชม.'],[0,'1 กรัม ทุก 24 ชม.']],r:[5,3]},
- LEX:{n:'Cephalexin (กิน)',beta:1,b:[[60,'500 มก. วันละ 4 ครั้ง'],[0,ASK]],r:[5]},
- DIC:{n:'Dicloxacillin (กิน)',k:'CLOX',beta:1,b:[[60,'500 มก. วันละ 4 ครั้ง'],[0,ASK]],r:[5]},
- CLI:{n:'Clindamycin',k:'CLI',b:[[0,'600 มก. ฉีด ทุก 8 ชม. หรือ 300 ถึง 450 มก. กิน วันละ 4 ครั้ง']],r:[5,3],t:'ไม่ต้องปรับตามไต'},
- CRO:{n:'Ceftriaxone (ฉีด)',k:'CRO',beta:1,b:[[0,'2 กรัม ทุก 24 ชม.']],r:[1,3],t:'ไม่ต้องปรับตามไต'},
- CTX:{n:'Cefotaxime (ฉีด)',beta:1,b:[[60,'1 กรัม ทุก 8 ชม.'],[0,ASK]],r:[1]},
- CAZ:{n:'Ceftazidime (ฉีด)',k:'CAZ',beta:1,b:[[51,'2 กรัม ทุก 8 ชม.'],[31,'2 กรัม ทุก 12 ชม.'],[15,'2 กรัม ทุก 24 ชม.'],[0,'1 กรัม ทุก 24 ชม.']],r:[2,3]},
- FEP:{n:'Cefepime (ฉีด)',beta:1,b:[[61,'2 กรัม ทุก 8 ชม.'],[30,'2 กรัม ทุก 12 ชม.'],[10,'2 กรัม ทุก 24 ชม.'],[0,'1 กรัม ทุก 24 ชม.']],r:[2,3]},
- TZP:{n:'Piperacillin/tazobactam (ฉีด)',k:'TZP',beta:1,b:[[21,'4.5 กรัม ทุก 6 ชม.'],[0,'3.375 กรัม ทุก 8 ชม.']],r:[2,3]},
- ETP:{n:'Ertapenem (ฉีด)',k:'ETP',beta:1,b:[[31,'1 กรัม ทุก 24 ชม.'],[0,'500 มก. ทุก 24 ชม.']],r:[1,3],t:'ไม่คลุม Pseudomonas, Acinetobacter และ Enterococcus'},
- MEM:{n:'Meropenem (ฉีด)',k:'CARB',beta:1,b:[[51,'1 กรัม ทุก 8 ชม.'],[26,'1 กรัม ทุก 12 ชม.'],[10,'500 มก. ทุก 12 ชม.'],[0,'500 มก. ทุก 24 ชม.']],r:[1,3]},
- IPM:{n:'Imipenem (ฉีด)',k:'CARB',beta:1,b:[[61,'500 มก. ทุก 6 ชม.'],[30,'250 มก. ทุก 6 ชม.'],[15,'250 มก. ทุก 8 ชม.'],[0,'ใช้ยาอื่นแทน']],r:[1,3]},
- GEN:{n:'Gentamicin (ฉีด)',k:'GEN',ag:1,mg:7,b:OD('7 มก./กก.'),r:[1,2,3],t:'ติดตามไตและการได้ยิน ไม่ใช้เดี่ยวนอกจาก UTI'},
- AMK:{n:'Amikacin (ฉีด)',k:'AMK',ag:1,mg:15,b:OD('15 มก./กก.'),r:[1,2,3],t:'ติดตามไตและการได้ยิน ไม่ใช้เดี่ยวนอกจาก UTI'},
- GEN1:{n:'Gentamicin (ฉีดครั้งเดียว)',k:'GEN',ag:1,mg:5,b:[[21,'5 มก./กก. ครั้งเดียว'],[0,ASK]],r:[1,3]},
- AMK1:{n:'Amikacin (ฉีดครั้งเดียว)',k:'AMK',ag:1,mg:15,b:[[21,'15 มก./กก. ครั้งเดียว'],[0,ASK]],r:[1,3]},
- CIP:{n:'Ciprofloxacin',k:'CIP',b:[[30,'500 มก. กิน วันละ 2 ครั้ง หรือ 400 มก. ฉีด ทุก 12 ชม.'],[0,'500 มก. กิน หรือ 400 มก. ฉีด วันละครั้ง']],r:[1,3]},
- LVX:{n:'Levofloxacin (ขนาดสำหรับ CAP)',b:[[50,'750 มก. ทุก 24 ชม.'],[20,'750 มก. ทุก 48 ชม.'],[0,'750 มก. ครั้งแรก แล้ว 500 มก. ทุก 48 ชม.']],r:[6,3]},
- SXT:{n:'Co-trimoxazole (กิน ขนาดสำหรับ UTI)',k:'SXT',b:[[31,'80/400 มก. 2 เม็ด วันละ 2 ครั้ง'],[15,'80/400 มก. 2 เม็ด วันละครั้ง'],[0,'80/400 มก. 1 เม็ด วันละครั้ง']],r:[1,3]},
- AZM:{n:'Azithromycin',b:[[0,'500 มก. ทุก 24 ชม.']],r:[6]},
- DOX:{n:'Doxycycline (กิน)',b:[[0,'100 มก. ทุก 12 ชม.']],r:[6,10]},
- VAN:{n:'Vancomycin (ฉีด)',b:[[60,'30 มก./กก./วัน แบ่งให้ 2 ครั้ง ปรับตามระดับยา'],[0,`${ASK} ปรับตามระดับยา`]],r:[5]},
- PEN:{n:'Penicillin G (ฉีด)',beta:1,b:[[60,'2 ถึง 4 ล้านยูนิต ทุก 4 ถึง 6 ชม.'],[0,ASK]],r:[5]}
+ NIT:{n:'Nitrofurantoin (PO)',b:[[30,'Macrocrystal/monohydrate 100 mg bid หรือ microcrystal 100 mg qid'],[0,'หลีกเลี่ยง']],r:[1,3],t:'ใช้กับ cystitis เท่านั้น'},
+ FOS:{n:'Fosfomycin trometamol (PO)',b:[[10,'3 g single dose'],[0,'หลีกเลี่ยง']],r:[1],t:'ใช้กับ cystitis เท่านั้น'},
+ AMCp:{n:'Amoxicillin/clavulanate (PO)',k:'AMC',beta:1,b:[[30,'1 g (875/125) bid'],[10,'500/125 mg bid'],[0,'500/125 mg once daily']],r:[1,3]},
+ AMCi:{n:'Amoxicillin/clavulanate (inj)',k:'AMC',beta:1,b:[[60,'1.2 g q8h'],[0,ASK]],r:[1]},
+ AMX:{n:'Amoxicillin (PO)',beta:1,b:[[30,'1 g q8h'],[10,'1 g q12h'],[0,'500 mg q12h']],r:[10,3],t:'Dose สำหรับ CAP'},
+ CFX:{n:'Cefixime (PO)',beta:1,b:[[60,'400 mg once daily ถึง bid'],[0,ASK]],r:[1]},
+ CZO:{n:'Cefazolin (inj)',k:'CZO',beta:1,b:[[30,'1 g q8h'],[10,'1 g q12h'],[0,'1 g q24h']],r:[5,3]},
+ LEX:{n:'Cephalexin (PO)',beta:1,b:[[60,'500 mg qid'],[0,ASK]],r:[5]},
+ DIC:{n:'Dicloxacillin (PO)',k:'CLOX',beta:1,b:[[60,'500 mg qid'],[0,ASK]],r:[5]},
+ CLI:{n:'Clindamycin',k:'CLI',b:[[0,'600 mg IV q8h หรือ 300 ถึง 450 mg PO qid']],r:[5,3],t:'No renal dose adjustment'},
+ CRO:{n:'Ceftriaxone (inj)',k:'CRO',beta:1,b:[[0,'2 g q24h']],r:[1,3],t:'No renal dose adjustment'},
+ CTX:{n:'Cefotaxime (inj)',beta:1,b:[[60,'1 g q8h'],[0,ASK]],r:[1]},
+ CAZ:{n:'Ceftazidime (inj)',k:'CAZ',beta:1,b:[[51,'2 g q8h'],[31,'2 g q12h'],[15,'2 g q24h'],[0,'1 g q24h']],r:[2,3]},
+ FEP:{n:'Cefepime (inj)',beta:1,b:[[61,'2 g q8h'],[30,'2 g q12h'],[10,'2 g q24h'],[0,'1 g q24h']],r:[2,3]},
+ TZP:{n:'Piperacillin/tazobactam (inj)',k:'TZP',beta:1,b:[[21,'4.5 g q6h'],[0,'3.375 g q8h']],r:[2,3]},
+ ETP:{n:'Ertapenem (inj)',k:'ETP',beta:1,b:[[31,'1 g q24h'],[0,'500 mg q24h']],r:[1,3],t:'ไม่ cover Pseudomonas, Acinetobacter และ Enterococcus'},
+ MEM:{n:'Meropenem (inj)',k:'CARB',beta:1,b:[[51,'1 g q8h'],[26,'1 g q12h'],[10,'500 mg q12h'],[0,'500 mg q24h']],r:[1,3]},
+ IPM:{n:'Imipenem (inj)',k:'CARB',beta:1,b:[[61,'500 mg q6h'],[30,'250 mg q6h'],[15,'250 mg q8h'],[0,'ใช้ยาอื่นแทน']],r:[1,3]},
+ GEN:{n:'Gentamicin (inj)',k:'GEN',ag:1,mg:7,b:OD('7 mg/kg'),r:[1,2,3],t:'Monitor renal function และ hearing ไม่ใช้เป็น monotherapy นอกจาก UTI'},
+ AMK:{n:'Amikacin (inj)',k:'AMK',ag:1,mg:15,b:OD('15 mg/kg'),r:[1,2,3],t:'Monitor renal function และ hearing ไม่ใช้เป็น monotherapy นอกจาก UTI'},
+ GEN1:{n:'Gentamicin (inj, single dose)',k:'GEN',ag:1,mg:5,b:[[21,'5 mg/kg single dose'],[0,ASK]],r:[1,3]},
+ AMK1:{n:'Amikacin (inj, single dose)',k:'AMK',ag:1,mg:15,b:[[21,'15 mg/kg single dose'],[0,ASK]],r:[1,3]},
+ CIP:{n:'Ciprofloxacin',k:'CIP',b:[[30,'500 mg PO bid หรือ 400 mg IV q12h'],[0,'500 mg PO หรือ 400 mg IV once daily']],r:[1,3]},
+ LVX:{n:'Levofloxacin (dose สำหรับ CAP)',b:[[50,'750 mg q24h'],[20,'750 mg q48h'],[0,'750 mg ครั้งแรก แล้ว 500 mg q48h']],r:[6,3]},
+ SXT:{n:'Co-trimoxazole (PO, dose สำหรับ UTI)',k:'SXT',b:[[31,'80/400 mg 2 เม็ด bid'],[15,'80/400 mg 2 เม็ด once daily'],[0,'80/400 mg 1 เม็ด once daily']],r:[1,3]},
+ AZM:{n:'Azithromycin',b:[[0,'500 mg q24h']],r:[6]},
+ DOX:{n:'Doxycycline (PO)',b:[[0,'100 mg q12h']],r:[6,10]},
+ VAN:{n:'Vancomycin (inj)',b:[[60,'30 mg/kg/day แบ่งให้ 2 ครั้ง ปรับตาม drug level'],[0,`${ASK} ปรับตาม drug level`]],r:[5]},
+ PEN:{n:'Penicillin G (inj)',beta:1,b:[[60,'2 ถึง 4 million units q4-6h'],[0,ASK]],r:[5]}
 };
 /* ---------- กลุ่มอาการ: คืนบล็อกทางเลือก ----------
  i(ยา, หมายเหตุ) */
 const i=(d,t='')=>({d,t});
 const S={
  cys:{n:'Cystitis',sp:'Urine',f:c=>{
-   if(c.sep)return{stop:'มี sepsis ไม่ใช่ cystitis ธรรมดา เลือก “Acute pyelonephritis / Complicated UTI” แทน'};
-   if(c.preg)return{b:[{h:'ตั้งครรภ์',p:'ส่งเพาะเชื้อปัสสาวะก่อนให้ยาทุกครั้ง ให้นาน 7 วัน ยกเว้น fosfomycin',now:1,x:[...(c.preg=='3'?[]:[i('NIT','7 วัน เลี่ยงในไตรมาส 3')]),i('FOS','ครั้งเดียว'),i('AMCp','7 วัน ทางเลือกรอง')]}],r:[1]};
-   return{b:[{h:'ทางเลือกแคบ',p:'ใช้เมื่อไม่มีไข้และไม่ปวดเอว แนวทางไทย 2568 ให้ใช้ก่อน และใช้ได้แม้เคยพบเชื้อ ESBL',now:1,x:[i('NIT',c.mdr?'7 วัน':'5 วัน'),i('FOS','ครั้งเดียว')]},
-    {h:'เมื่อใช้สองตัวแรกไม่ได้',p:'ถ้าเคยพบ ESBL ดูผลเพาะเชื้อเดิมก่อนเลือกยากลุ่มนี้',x:[i('AMCp','7 วัน'),i('CFX','7 วัน ไม่ใช้กับ ESBL'),i('GEN1'),i('AMK1')]},
-    {h:'ใช้เมื่อผลเพาะเชื้อยืนยันว่าไว',p:'',x:[i('CIP','3 วัน'),i('SXT','3 วัน')]}],r:[1,2],w:c.sex==='m'?['ผู้ชาย: ประเมิน prostatitis ก่อนใช้แนวทางนี้']:[]}}},
+   if(c.sep)return{stop:'มี sepsis ไม่ใช่ simple cystitis เลือก “Acute pyelonephritis / Complicated UTI” แทน'};
+   if(c.preg)return{b:[{h:'Pregnancy',p:'ส่ง urine culture ก่อนให้ยาทุกครั้ง ให้นาน 7 วัน ยกเว้น fosfomycin',now:1,x:[...(c.preg=='3'?[]:[i('NIT','7 วัน เลี่ยงใน 3rd trimester')]),i('FOS','single dose'),i('AMCp','7 วัน alternative')]}],r:[1]};
+   return{b:[{h:'Narrower-spectrum option',p:'ใช้เมื่อไม่มี fever และไม่มี flank pain. Guideline ไทย 2568 ให้เป็น first-line และใช้ได้แม้เคยพบ ESBL',now:1,x:[i('NIT',c.mdr?'7 วัน':'5 วัน'),i('FOS','single dose')]},
+    {h:'เมื่อใช้สองตัวแรกไม่ได้',p:'ถ้าเคยพบ ESBL ดู culture result เดิมก่อนเลือกยากลุ่มนี้',x:[i('AMCp','7 วัน'),i('CFX','7 วัน ไม่ใช้กับ ESBL'),i('GEN1'),i('AMK1')]},
+    {h:'ใช้เมื่อ culture result ยืนยันว่า susceptible',p:'',x:[i('CIP','3 วัน'),i('SXT','3 วัน')]}],r:[1,2],w:c.sex==='m'?['ผู้ชาย: ประเมิน prostatitis ก่อนใช้แนวทางนี้']:[]}}},
  pye:{n:'Acute pyelonephritis / Complicated UTI',sp:'Urine',f:c=>{
-   if(c.preg){ if(c.sep||c.mdr)return{stop:'ตั้งครรภ์ร่วมกับ sepsis หรือเสี่ยงเชื้อดื้อยา ปรึกษาสูติแพทย์และอายุรแพทย์ทันที แอปไม่เสนอยาในกรณีนี้'};
-    return{b:[{h:'ตั้งครรภ์: รับไว้ใน รพ.',p:'รวมยาฉีดและยากิน 14 วัน เลี่ยง fluoroquinolone ตลอดการตั้งครรภ์',now:1,x:[i('CRO'),i('AMCi'),i('CTX','ทางเลือกรอง')]}],r:[1],w:['แนวทางให้ใช้ gentamicin เฉพาะเมื่อจำเป็น และขนาดสูงวันละครั้งในแอปไม่ใช้กับหญิงตั้งครรภ์ ปรึกษาเภสัชกรก่อน']}}
-   const hi=c.sep||c.mdr,L=[{h:'ทางเลือกแคบ: ไม่มี sepsis และไม่เคยพบเชื้อดื้อยาใน 3 เดือน',p:'แนวทางไทย 2568 ให้ ceftriaxone เป็นตัวแรก gentamicin และ amikacin เป็นตัวรอง',low:1,now:!hi&&!c.pseu&&!c.ent,x:[i('CRO'),i('GEN'),i('AMK')]},
-    {h:'อาการหนักหรือเสี่ยงดื้อยา: sepsis หรือเคยพบเชื้อดื้อยา',p:'ปรับลดเมื่อผลเพาะเชื้อออก',now:hi,x:[i('MEM'),i('IPM'),i('AMK','ทางเลือกรอง'),i('GEN','ทางเลือกรอง')]}];
-   if(c.mdr&&!c.sep)L.push({h:'เคยพบ ESBL และไม่มี sepsis',p:'แนวทาง 2568 ให้ ertapenem เป็นตัวแรก แต่แนวทาง 2569 ให้ใช้หลังพ้น sepsis และ albumin ไม่ต่ำ ต้องให้แพทย์ของ รพ. เลือกแนวทาง',now:1,x:[i('ETP','อย่างน้อย 7 วัน')]});
-   if(c.pseu)L.push({h:'เสี่ยง Pseudomonas',p:'',now:1,x:[i('TZP'),i('CAZ'),i('FEP'),i('AMK','ทางเลือกรอง')]});
-   if(c.ent)L.push({h:'เสี่ยง Enterococcus',p:'Cephalosporin และ aminoglycoside ไม่คลุมเชื้อนี้',now:1,x:[i('TZP'),i('AMCi')]});
-   return{b:L.sort((a,b)=>!!b.now-!!a.now),r:[1,2],w:['ระยะเวลา: 7 วันเมื่อตอบสนองเร็วและใช้ aminoglycoside หรือ fluoroquinolone 10 ถึง 14 วันเมื่อใช้ beta-lactam หรือตอบสนองช้า']}}},
+   if(c.preg){ if(c.sep||c.mdr)return{stop:'Pregnancy ร่วมกับ sepsis หรือเสี่ยง resistant organism ปรึกษาสูติแพทย์และอายุรแพทย์ทันที แอปไม่เสนอยาในกรณีนี้'};
+    return{b:[{h:'Pregnancy: admit',p:'รวม inj และ PO 14 วัน เลี่ยง fluoroquinolone ตลอด pregnancy',now:1,x:[i('CRO'),i('AMCi'),i('CTX','alternative')]}],r:[1],w:['Guideline ให้ใช้ gentamicin เฉพาะเมื่อจำเป็น และ high-dose once daily ในแอปไม่ใช้ใน pregnancy ปรึกษาเภสัชกรก่อน']}}
+   const hi=c.sep||c.mdr,L=[{h:'Narrower-spectrum option: ไม่มี sepsis และไม่เคยพบ resistant organism ใน 3 เดือน',p:'Guideline ไทย 2568 ให้ ceftriaxone เป็น first-line ส่วน gentamicin และ amikacin เป็น alternative',low:1,now:!hi&&!c.pseu&&!c.ent,x:[i('CRO'),i('GEN'),i('AMK')]},
+    {h:'Severe หรือเสี่ยง resistant organism: sepsis หรือเคยพบ resistant organism',p:'De-escalate เมื่อ culture result ออก',now:hi,x:[i('MEM'),i('IPM'),i('AMK','alternative'),i('GEN','alternative')]}];
+   if(c.mdr&&!c.sep)L.push({h:'เคยพบ ESBL และไม่มี sepsis',p:'Guideline 2568 ให้ ertapenem เป็น first-line แต่ guideline 2569 ให้ใช้หลังพ้น sepsis และ albumin ไม่ต่ำ ต้องให้แพทย์ของ รพ. เลือก guideline',now:1,x:[i('ETP','อย่างน้อย 7 วัน')]});
+   if(c.pseu)L.push({h:'Pseudomonas risk',p:'',now:1,x:[i('TZP'),i('CAZ'),i('FEP'),i('AMK','alternative')]});
+   if(c.ent)L.push({h:'Enterococcus risk',p:'Cephalosporin และ aminoglycoside ไม่ cover เชื้อนี้',now:1,x:[i('TZP'),i('AMCi')]});
+   return{b:L.sort((a,b)=>!!b.now-!!a.now),r:[1,2],w:['Duration: 7 วันเมื่อ clinical response เร็วและใช้ aminoglycoside หรือ fluoroquinolone, 10 ถึง 14 วันเมื่อใช้ beta-lactam หรือ clinical response ช้า']}}},
  cau:{n:'CA-UTI',sp:'Urine',f:c=>{
-   if(c.preg)return{stop:'CA-UTI ในหญิงตั้งครรภ์ ปรึกษาสูติแพทย์และอายุรแพทย์ แอปไม่เสนอยาในกรณีนี้'};
-   return{b:[{h:'ไม่มี sepsis',p:'',low:1,now:!c.sep,x:[i('TZP'),i('MEM','ทางเลือกรอง'),i('AMK','ทางเลือกรอง')]},{h:'มี sepsis',p:'',now:c.sep,x:[i('MEM'),i('IPM'),i('TZP','ทางเลือกรอง')]}].sort((a,b)=>!!b.now-!!a.now),r:[1],w:['เปลี่ยนหรือถอดสายสวน และเก็บปัสสาวะจากสายใหม่ส่งเพาะเชื้อ','ให้ยา 7 ถึง 14 วันตามการตอบสนอง ไม่ใช้ fluoroquinolone ถ้ายังไม่รู้ว่าไว']}}},
+   if(c.preg)return{stop:'CA-UTI ใน pregnancy ปรึกษาสูติแพทย์และอายุรแพทย์ แอปไม่เสนอยาในกรณีนี้'};
+   return{b:[{h:'ไม่มี sepsis',p:'',low:1,now:!c.sep,x:[i('TZP'),i('MEM','alternative'),i('AMK','alternative')]},{h:'มี sepsis',p:'',now:c.sep,x:[i('MEM'),i('IPM'),i('TZP','alternative')]}].sort((a,b)=>!!b.now-!!a.now),r:[1],w:['เปลี่ยนหรือถอด urinary catheter และเก็บ urine จาก catheter ใหม่ส่ง culture','Duration: 7 ถึง 14 วันตาม clinical response, ไม่ใช้ fluoroquinolone ถ้ายังไม่รู้ว่า susceptible']}}},
  sepx:{n:'Sepsis, unknown source',sp:'Blood',f:c=>{
-   if(c.preg)return{stop:'Sepsis ในหญิงตั้งครรภ์ ปรึกษาสูติแพทย์และอายุรแพทย์ทันที แอปไม่เสนอยาในกรณีนี้'};
-   return{b:[{h:'ความเสี่ยงเชื้อดื้อยาต่ำ',p:'เลือกมาจากผลเพาะเชื้อในเลือดของ รพ. ไม่ใช่คำแนะนำรายยาจากแนวทาง',low:1,now:!c.mdr&&!c.pseu&&!c.sep,x:[i('CRO')]},{h:'Septic shock หรือเสี่ยงเชื้อดื้อยา',p:'เลือกมาจากผลเพาะเชื้อในเลือดของ รพ. ไม่ใช่คำแนะนำรายยาจากแนวทาง',now:c.mdr||c.pseu||c.sep,x:[i('MEM'),i('TZP')]}].sort((a,b)=>!!b.now-!!a.now),r:[4],sepsis:1,w:['Septic shock หรือน่าจะเป็น sepsis: ให้ยาภายใน 1 ชั่วโมง ถ้าเพียงสงสัยและไม่มี shock: ภายใน 3 ชั่วโมง '+ref(4),'นึกถึง melioidosis, scrub typhus และ leptospirosis ซึ่งยาในหน้านี้อาจไม่ครอบคลุม']}}},
- cel:{n:'Cellulitis',sp:'Pus',f:c=>({b:[{h:'ไม่รุนแรงถึงปานกลาง',p:'ให้ 5 วัน และขยายถ้ายังไม่ดีขึ้น',low:1,now:!c.sep,x:[i('LEX'),i('DIC'),i('CZO'),i('CLI','เมื่อแพ้ penicillin')]},{h:'รุนแรง มี sepsis หรือภูมิคุ้มกันต่ำ',p:'ให้ vancomycin ร่วมกับยาอีกตัวหนึ่ง และประเมินว่าต้องผ่าตัดหรือไม่',now:c.sep,x:[i('VAN'),i('TZP','ให้ร่วมกับ vancomycin'),i('MEM','ให้ร่วมกับ vancomycin')]}].sort((a,b)=>!!b.now-!!a.now),r:[5],w:['ยาฉีดที่แนวทางสหรัฐใช้คือ oxacillin หรือ nafcillin ส่วน cloxacillin ที่ใช้ในไทย ให้เภสัชกรยืนยันขนาดก่อนเพิ่มในแอป']})},
- abs:{n:'Skin abscess',sp:'Pus',f:c=>({b:[{h:'ระบายหนองเป็นหลัก',p:'ให้ยาเพิ่มเมื่อมีไข้ ชีพจรเร็ว หายใจเร็ว หรือเม็ดเลือดขาวผิดปกติ ส่งหนองเพาะเชื้อ',low:1,now:!c.sep,x:[i('DIC'),i('LEX'),i('CLI','เมื่อแพ้ penicillin')]},{h:'มี sepsis',p:'ให้ vancomycin ร่วมกับยาอีกตัวหนึ่ง',now:c.sep,x:[i('VAN'),i('TZP','ให้ร่วมกับ vancomycin')]}].sort((a,b)=>!!b.now-!!a.now),r:[5]})},
- nec:{n:'Necrotizing fasciitis (สงสัย)',sp:'Pus',f:c=>({crit:'ปรึกษาศัลยแพทย์หรือส่งต่อทันที การผ่าตัดด่วนสำคัญกว่าการเลือกยา',b:[{h:'ให้ร่วมกันระหว่างส่งต่อ',p:'Vancomycin ร่วมกับ piperacillin/tazobactam หรือ carbapenem',now:1,x:[i('VAN'),i('TZP'),i('MEM')]},{h:'เมื่อยืนยันว่าเป็น Streptococcus กลุ่ม A',p:'ให้สองตัวร่วมกัน',x:[i('PEN'),i('CLI')]}],r:[5]})},
+   if(c.preg)return{stop:'Sepsis ใน pregnancy ปรึกษาสูติแพทย์และอายุรแพทย์ทันที แอปไม่เสนอยาในกรณีนี้'};
+   return{b:[{h:'Low risk ต่อ resistant organism',p:'เลือกมาจากผล hemoculture ของ รพ. ไม่ใช่คำแนะนำรายยาจาก guideline',low:1,now:!c.mdr&&!c.pseu&&!c.sep,x:[i('CRO')]},{h:'Septic shock หรือเสี่ยง resistant organism',p:'เลือกมาจากผล hemoculture ของ รพ. ไม่ใช่คำแนะนำรายยาจาก guideline',now:c.mdr||c.pseu||c.sep,x:[i('MEM'),i('TZP')]}].sort((a,b)=>!!b.now-!!a.now),r:[4],sepsis:1,w:['Septic shock หรือ probable sepsis: ให้ยาภายใน 1 ชั่วโมง ถ้าเป็น possible sepsis และไม่มี shock: ภายใน 3 ชั่วโมง '+ref(4),'นึกถึง melioidosis, scrub typhus และ leptospirosis ซึ่งยาในหน้านี้อาจไม่ cover']}}},
+ cel:{n:'Cellulitis',sp:'Pus',f:c=>({b:[{h:'Mild to moderate',p:'Duration 5 วัน และขยายถ้ายังไม่ดีขึ้น',low:1,now:!c.sep,x:[i('LEX'),i('DIC'),i('CZO'),i('CLI','เมื่อมี penicillin allergy')]},{h:'Severe, มี sepsis หรือ immunocompromised',p:'ให้ vancomycin ร่วมกับยาอีกตัวหนึ่ง และประเมินว่าต้องทำ surgery หรือไม่',now:c.sep,x:[i('VAN'),i('TZP','ให้ร่วมกับ vancomycin'),i('MEM','ให้ร่วมกับ vancomycin')]}].sort((a,b)=>!!b.now-!!a.now),r:[5],w:['ยา inj ที่ guideline สหรัฐใช้คือ oxacillin หรือ nafcillin ส่วน cloxacillin ที่ใช้ในไทย ให้เภสัชกรยืนยัน dose ก่อนเพิ่มในแอป']})},
+ abs:{n:'Skin abscess',sp:'Pus',f:c=>({b:[{h:'Drainage เป็นหลัก',p:'ให้ antibiotic เพิ่มเมื่อมี fever, tachycardia, tachypnea หรือ abnormal WBC และส่ง pus culture',low:1,now:!c.sep,x:[i('DIC'),i('LEX'),i('CLI','เมื่อมี penicillin allergy')]},{h:'มี sepsis',p:'ให้ vancomycin ร่วมกับยาอีกตัวหนึ่ง',now:c.sep,x:[i('VAN'),i('TZP','ให้ร่วมกับ vancomycin')]}].sort((a,b)=>!!b.now-!!a.now),r:[5]})},
+ nec:{n:'Suspected necrotizing fasciitis',sp:'Pus',f:c=>({crit:'ปรึกษาศัลยแพทย์หรือส่งต่อทันที. Urgent surgery สำคัญกว่าการเลือกยา',b:[{h:'ให้ร่วมกันระหว่างส่งต่อ',p:'Vancomycin ร่วมกับ piperacillin/tazobactam หรือ carbapenem',now:1,x:[i('VAN'),i('TZP'),i('MEM')]},{h:'เมื่อยืนยันว่าเป็น group A Streptococcus',p:'ให้สองตัวร่วมกัน',x:[i('PEN'),i('CLI')]}],r:[5]})},
  cap:{n:'CAP (community-acquired pneumonia)',f:c=>{
-   const L=[{h:'ไม่รุนแรง รักษาแบบผู้ป่วยนอก',p:'เลือกตัวใดตัวหนึ่ง 5 วัน '+ref(10),low:1,now:!c.sep&&!c.pseu,x:[i('AMX'),...(c.preg?[]:[i('DOX')])]},
-    {h:c.sep?'รุนแรง':'รับไว้ใน รพ.',p:'ให้ ceftriaxone ร่วมกับ azithromycin หรือ doxycycline '+ref(6),now:c.sep,x:[i('CRO','ไม่รุนแรงใช้ 1 ถึง 2 กรัม รุนแรงใช้ 2 กรัม'),i('AZM'),...(c.preg?[]:[i('DOX')])]}];
-   if(c.all&&!c.preg)L.push({h:'แพ้ beta-lactam',p:'',now:1,x:[i('LVX')]});
-   if(c.pseu)L.push({h:'เสี่ยง Pseudomonas',p:'เลือกตัวใดตัวหนึ่ง',now:1,x:[i('TZP'),i('CAZ'),i('FEP'),i('MEM')]});
-   return{b:L.sort((a,b)=>!!b.now-!!a.now),r:[6,10],nolocal:'เสมหะที่เพาะขึ้นมีเพียงปีละไม่กี่ราย จึงไม่มีข้อมูลเชื้อของ รพ. มาช่วยเลือกยา',w:['นึกถึง TB, melioidosis และ influenza']}}},
- mel:{n:'Melioidosis (สงสัย)',sp:'Blood',f:c=>({crit:'ปรึกษาอายุรแพทย์โรคติดเชื้อหรือ รพ.แม่ข่าย แอปนี้ไม่ให้ขนาดยา',b:[],r:[7],mel:1})}
+   const L=[{h:'Non-severe, outpatient',p:'เลือกตัวใดตัวหนึ่ง 5 วัน '+ref(10),low:1,now:!c.sep&&!c.pseu,x:[i('AMX'),...(c.preg?[]:[i('DOX')])]},
+    {h:c.sep?'Severe':'Inpatient',p:'ให้ ceftriaxone ร่วมกับ azithromycin หรือ doxycycline '+ref(6),now:c.sep,x:[i('CRO','Non-severe ใช้ 1 ถึง 2 g, severe ใช้ 2 g'),i('AZM'),...(c.preg?[]:[i('DOX')])]}];
+   if(c.all&&!c.preg)L.push({h:'Beta-lactam allergy',p:'',now:1,x:[i('LVX')]});
+   if(c.pseu)L.push({h:'Pseudomonas risk',p:'เลือกตัวใดตัวหนึ่ง',now:1,x:[i('TZP'),i('CAZ'),i('FEP'),i('MEM')]});
+   return{b:L.sort((a,b)=>!!b.now-!!a.now),r:[6,10],nolocal:'Sputum culture ที่ขึ้นเชื้อมีเพียงปีละไม่กี่ราย จึงไม่มี local antibiogram มาช่วยเลือกยา',w:['นึกถึง TB, melioidosis และ influenza']}}},
+ mel:{n:'Suspected melioidosis',sp:'Blood',f:c=>({crit:'ปรึกษาอายุรแพทย์โรคติดเชื้อหรือ รพ.แม่ข่าย แอปนี้ไม่ให้ dose',b:[],r:[7],mel:1})}
 };
 const F=['syn','age','sex','wt','ht','scr','preg','sep','mdr','pseu','ent','all','dia'];
 const num=id=>{const v=parseFloat(String($(id).value).replace(',','.'));return Number.isFinite(v)&&v>0?v:null};
 const ctx=()=>{const c={syn:$('syn').value,age:num('age'),sex:$('sex').value,wt:num('wt'),ht:num('ht'),scr:num('scr')};
  for(const k of['sep','mdr','pseu','ent','all','dia'])c[k]=$(k).checked; c.preg=c.sex==='m'?'':$('preg').value;
- c.bad=[]; if(c.age>120)c.bad.push('อายุ');if(c.wt&&(c.wt<25||c.wt>250))c.bad.push('น้ำหนัก');if(c.ht&&(c.ht<100||c.ht>220))c.bad.push('ส่วนสูง (ใส่เป็นเซนติเมตร)');if(c.scr&&(c.scr<.2||c.scr>20))c.bad.push('creatinine (ใส่เป็น mg/dL)');
+ c.bad=[]; if(c.age>120)c.bad.push('อายุ');if(c.wt&&(c.wt<25||c.wt>250))c.bad.push('น้ำหนัก');if(c.ht&&(c.ht<100||c.ht>220))c.bad.push('ส่วนสูง (ใส่เป็น cm)');if(c.scr&&(c.scr<.2||c.scr>20))c.bad.push('creatinine (ใส่เป็น mg/dL)');
  c.dw=c.wt;c.adj=false; if(c.wt&&c.ht&&c.sex){const ibw=(c.sex==='m'?50:45.5)+.91*(c.ht-152.4);if(ibw>20&&c.wt>1.2*ibw){c.dw=ibw+.4*(c.wt-ibw);c.adj=true}}
  c.cr=c.age>=18&&c.sex&&c.wt&&c.scr&&!c.bad.length&&!c.dia?Math.round((140-c.age)*c.dw/(72*c.scr)*(c.sex==='f'?.85:1)):null;
  if(c.cr!==null&&c.cr<1)c.cr=1; return c};
 const dose=(id,c)=>{const d=D[id];let k=0;if(c.cr!==null){k=d.b.findIndex(x=>c.cr>=x[0])}
  let t=d.b[k][1];const ok=!/ปรึกษา|หลีกเลี่ยง|ใช้ยาอื่น/.test(t);
- if(d.ag&&ok&&c.wt&&!c.bad.length)t+=` = ${Math.round(d.mg*c.dw)} มก. ต่อครั้ง`;
+ if(d.ag&&ok&&c.wt&&!c.bad.length)t+=` = ${Math.round(d.mg*c.dw)} mg ต่อครั้ง`;
  return{t,ok,k}};
 /* สถานะยา */
 const FK='rk-atb-formulary-v1';let FM={};try{FM=JSON.parse(localStorage.getItem(FK))||{}}catch(e){}
@@ -305,35 +305,35 @@ const av=id=>({y:'<span class="tag y">มีใน รพ.</span>',n:'<span clas
 /* ข้อมูลเชื้อของ รพ. */
 const row=(y,p,n)=>`<div class="row"><span>${YR[y]}</span><div class="trk ${n<30?'few':''}"><i style="width:${p}%"></i></div><span>${p}% (n ${n})</span></div>`;
 const local=(id,sp)=>{const d=D[id];if(!sp)return'';
- if(id==='NIT'||id==='FOS')return'<div class="loc">ยังไม่มีผลทดสอบความไวในข้อมูลที่มี</div>';
- if(!d.k)return id==='CFX'?'<div class="loc">ห้องแล็บไม่ได้ทดสอบยานี้ โดยทั่วไปเชื้อที่ดื้อ ceftriaxone ถือว่าไม่ไวต่อยานี้ด้วย</div>':'';
+ if(id==='NIT'||id==='FOS')return'<div class="loc">ยังไม่มีผล susceptibility ในข้อมูลที่มี</div>';
+ if(!d.k)return id==='CFX'?'<div class="loc">Lab ไม่ได้ทดสอบยานี้ โดยทั่วไปเชื้อที่ ceftriaxone-resistant ถือว่า non-susceptible ต่อยานี้ด้วย</div>':'';
  let h='';for(const y of[2026,2025,2024]){const v=C[y+'|'+sp][d.k];if(v[0]!==null)h+=row(y,v[0],v[1])}
- if(!h)return`<div class="loc">ผลทดสอบใน${SP[sp]}ไม่พอคำนวณโอกาสคลุมเชื้อ</div>`;
+ if(!h)return`<div class="loc">ผล susceptibility ใน ${SP[sp]} ไม่พอคำนวณ estimated coverage</div>`;
  const key=d.k==='CARB'?'MEM':d.k,e=T['2026|'+sp].o['Escherichia coli'],x=e&&(e.d[key]),old=!x&&T['2025|'+sp].o['Escherichia coli'],xo=old&&old.d[key];
- const z=x||xo;return`<div class="loc"><b>โอกาสคลุมเชื้อใน${SP[sp]}ของ รพ.</b>${h}${z&&sp!=='Pus'?`E. coli ไว ${z[2]}% (n ${z[1]}, ปี ${x?'2569':'2568'})`:''}</div>`};
+ const z=x||xo;return`<div class="loc"><b>Estimated coverage ใน ${SP[sp]} ของ รพ.</b>${h}${z&&sp!=='Pus'?`E. coli susceptible ${z[2]}% (n ${z[1]}, ปี ${x?'2569':'2568'})`:''}</div>`};
 const rx=(it,c,sp)=>{const d=D[it.d],o=dose(it.d,c);
- return`<div class="rx ${FM[base(it.d)]==='n'?'off':''}"><div><h3>${d.n} ${av(it.d)}</h3><div class="ds">${c.dia?'AKI หรือฟอกไต: '+ASK+'เรื่องขนาดยา':o.t}</div><div class="nt">${[it.t,d.t].filter(Boolean).join(' · ')} ${ref(...d.r)}</div></div>${local(it.d,sp)}</div>`};
+ return`<div class="rx ${FM[base(it.d)]==='n'?'off':''}"><div><h3>${d.n} ${av(it.d)}</h3><div class="ds">${c.dia?'AKI หรือ dialysis: '+ASK+'เรื่อง dose':o.t}</div><div class="nt">${[it.t,d.t].filter(Boolean).join(' · ')} ${ref(...d.r)}</div></div>${local(it.d,sp)}</div>`};
 const pick=()=>{const c=ctx(),s=S[c.syn];$('pregbox').hidden=c.sex==='m';let h='';
  const m=(t,x='')=>`<div class="msg ${x}">${t}</div>`;
  if(c.age!==null&&c.age<18){$('out').innerHTML=m('<b>แอปนี้ใช้กับผู้ใหญ่เท่านั้น</b>อายุต่ำกว่า 18 ปี ให้ปรึกษากุมารแพทย์หรือเภสัชกร','stop');return}
- if(c.bad.length)h+=m('<b>ตรวจค่าที่กรอก: '+c.bad.join(', ')+'</b>ยังไม่คำนวณขนาดยาตามไตจนกว่าค่าจะถูกต้อง','stop');
+ if(c.bad.length)h+=m('<b>ตรวจค่าที่กรอก: '+c.bad.join(', ')+'</b>ยังไม่คำนวณ renal dosing จนกว่าค่าจะถูกต้อง','stop');
  const r=s.f(c);
  if(r.stop){$('out').innerHTML=h+m('<b>'+r.stop+'</b>','stop');return}
  if(r.crit)h+=m('<b>'+r.crit+'</b>','stop');
- if(c.sep||r.sepsis)h+=m('<b>Sepsis: ส่งเพาะเชื้อในเลือดก่อนให้ยา แต่อย่าให้การเจาะเลือดทำให้ยาช้า</b>Septic shock หรือน่าจะเป็น sepsis ให้ยาภายใน 1 ชั่วโมง '+ref(4)+' และปรึกษาแพทย์หรือเตรียมส่งต่อ','stop');
- if(c.all)h+=m('<b>แพ้ penicillin หรือ cephalosporin รุนแรง</b>ซ่อนยากลุ่ม beta-lactam ทั้งหมด รวม carbapenem ซักประวัติแพ้ยาอีกครั้งและปรึกษาเภสัชกร');
- if(!r.mel)h+=`<p class="small">${c.dia?'ฟอกไตหรือ AKI: ไม่คำนวณ CrCl':c.cr!==null?`<b>CrCl ${c.cr} มล./นาที</b> (Cockcroft-Gault${c.adj?' ใช้น้ำหนักปรับ '+Math.round(c.dw)+' กก. เพราะน้ำหนักเกิน':''}) ขนาดยาด้านล่างปรับแล้ว${c.ht?'':' ถ้าผู้ป่วยอ้วนให้ใส่ส่วนสูงด้วย เพื่อใช้น้ำหนักปรับ'}`:'ยังไม่มีค่า CrCl ขนาดยาด้านล่างสำหรับไตปกติ กรอกอายุ เพศ น้ำหนัก และ creatinine เพื่อปรับ'}</p>`;
+ if(c.sep||r.sepsis)h+=m('<b>Sepsis: ส่ง hemoculture ก่อนให้ยา แต่อย่าให้การเจาะเลือดทำให้ยาช้า</b>Septic shock หรือ probable sepsis ให้ยาภายใน 1 ชั่วโมง '+ref(4)+' และปรึกษาแพทย์หรือเตรียมส่งต่อ','stop');
+ if(c.all)h+=m('<b>Severe allergy ต่อ penicillin หรือ cephalosporin</b>ซ่อนยากลุ่ม beta-lactam ทั้งหมด รวม carbapenem ซักประวัติ drug allergy อีกครั้งและปรึกษาเภสัชกร');
+ if(!r.mel)h+=`<p class="small">${c.dia?'Dialysis หรือ AKI: ไม่คำนวณ CrCl':c.cr!==null?`<b>CrCl ${c.cr} mL/min</b> (Cockcroft-Gault${c.adj?' ใช้ adjusted body weight '+Math.round(c.dw)+' kg เพราะน้ำหนักเกิน':''}) dose ด้านล่างปรับแล้ว${c.ht?'':' ถ้ามี obesity ให้ใส่ส่วนสูงด้วย เพื่อใช้ adjusted body weight'}`:'ยังไม่มีค่า CrCl dose ด้านล่างสำหรับ normal renal function กรอกอายุ เพศ น้ำหนัก และ creatinine เพื่อปรับ'}</p>`;
  if(r.nolocal)h+=m(r.nolocal);
- if(r.mel)h+='<div class="blk"><h2>สิ่งที่ควรรู้</h2><ul><li>ระยะแรกฉีด ceftazidime หรือ meropenem อย่างน้อย 2 สัปดาห์ '+ref(7)+'</li><li>ต่อด้วย co-trimoxazole หรือ amoxicillin/clavulanate 3 ถึง 6 เดือน '+ref(7)+'</li><li>Ceftriaxone ไม่อยู่ในยาที่ CDC แนะนำ ถ้าสงสัยโรคนี้ให้ปรึกษาก่อนเลือกยา</li><li>แจ้งห้องแล็บว่าสงสัยโรคนี้เมื่อส่งเพาะเชื้อ</li></ul></div>';
+ if(r.mel)h+='<div class="blk"><h2>สิ่งที่ควรรู้</h2><ul><li>Intensive phase: ceftazidime หรือ meropenem (inj) อย่างน้อย 2 สัปดาห์ '+ref(7)+'</li><li>Eradication phase: co-trimoxazole หรือ amoxicillin/clavulanate 3 ถึง 6 เดือน '+ref(7)+'</li><li>Ceftriaxone ไม่อยู่ในยาที่ CDC แนะนำ ถ้าสงสัยโรคนี้ให้ปรึกษาก่อนเลือกยา</li><li>แจ้ง lab ว่าสงสัยโรคนี้เมื่อส่ง culture</li></ul></div>';
  let hid=0;
  for(const b of r.b){const x=b.x.filter(z=>{const k=c.all&&D[z.d].beta;hid+=k?1:0;return!k});if(!x.length)continue;
   const inn=`${b.p?`<p>${b.p}</p>`:''}${x.map(z=>rx(z,c,s.sp)).join('')}`;
   h+=b.low&&!b.now?`<details class="blk"><summary>ไม่ตรงกับข้อมูลที่กรอก: ${b.h}</summary>${inn}</details>`:`<div class="blk ${b.now?'now':''}"><h2>${b.h}</h2>${inn}</div>`}
  if(hid&&!r.b.some(b=>b.x.some(z=>!D[z.d].beta)))h+=m('<b>ไม่เหลือทางเลือกในแอป</b>ปรึกษาแพทย์เฉพาะทางหรือเภสัชกรทันที','stop');
- const w=[...(r.w||[])];if(c.preg&&s.sp!=='Urine')w.unshift('ตั้งครรภ์: ให้เภสัชกรตรวจความปลอดภัยของยาทุกตัวก่อนสั่ง');if(!r.mel)w.push('ส่งเพาะเชื้อก่อนให้ยา และทบทวนยาเมื่อผลออก ถ้าไวต่อยาที่แคบกว่าให้เปลี่ยน');
- if(c.syn==='pye'&&!c.all&&!c.preg){const v=T['2026|Urine'].o['Escherichia coli'].d.CRO;h+=m(`<b>E. coli ในปัสสาวะของ รพ. ไวต่อ ceftriaxone เพียง ${v[2]}% (n ${v[1]}, ปี 2569)</b>แนวทางยังให้ ceftriaxone เป็นตัวแรกเมื่อไม่มี sepsis แพทย์ของ รพ. ควรตกลงกันว่าจะปรับลำดับตามข้อมูลนี้หรือไม่`)}
+ const w=[...(r.w||[])];if(c.preg&&s.sp!=='Urine')w.unshift('Pregnancy: ให้เภสัชกรตรวจความปลอดภัยของยาทุกตัวก่อนสั่ง');if(!r.mel)w.push('ส่ง culture ก่อนให้ยา และทบทวนยาเมื่อผลออก ถ้า susceptible ต่อ narrower-spectrum drug ให้เปลี่ยน (de-escalation)');
+ if(c.syn==='pye'&&!c.all&&!c.preg){const v=T['2026|Urine'].o['Escherichia coli'].d.CRO;h+=m(`<b>E. coli ใน urine ของ รพ. susceptible ต่อ ceftriaxone เพียง ${v[2]}% (n ${v[1]}, ปี 2569)</b>Guideline ยังให้ ceftriaxone เป็น first-line เมื่อไม่มี sepsis แพทย์ของ รพ. ควรตกลงกันว่าจะปรับลำดับตามข้อมูลนี้หรือไม่`)}
  if(w.length)h+=`<div class="blk"><h2>อย่าลืม</h2><ul>${w.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
- h+=`<p class="small">คำแนะนำในหน้านี้เป็นรุ่น beta แพทย์และเภสัชกรของ รพ. ดูเบื้องต้นแล้ว อ้างอิงหลัก ${ref(...r.r)}</p>`;
+ h+=`<p class="small">คำแนะนำในหน้านี้เป็นรุ่น beta แพทย์และเภสัชกรของ รพ. ดูเบื้องต้นแล้ว. References หลัก ${ref(...r.r)}</p>`;
  $('out').innerHTML=h};
 
 /* ---------- ตารางไวยา ---------- */
@@ -343,55 +343,55 @@ const isGP=o=>/^(Staph|Strep|Entero[cC]occ)/.test(o);
 const NR=[[/Klebsiella/,['AMP']],[/Enterobacter|aerogenes|freundii|Serratia/,['AMP','AMC','CZO']],[/Proteus/,['CST','IPM']],[/Morganella/,['AMP','AMC','CZO','CST','IPM']],[/Pseudomonas/,['AMP','AMC','CZO','CRO','ETP','SXT']],[/Acinetobacter/,['AMP','AMC','CZO','ETP']],[/Salmonella/,['GEN','AMK','CZO']],[/Enterococcus/,['CRO','CLI','GEN','SXT','ERY','OXA']],[/MRSA/,['OXA','CRO','PEN','AMP']],[/Strep/,['GEN','CIP','SXT','OXA']]];
 const nr=(o,a)=>NR.some(([r,l])=>r.test(o)&&l.includes(a));
 const cell=(o,a,v)=>nr(o,a)?'<td class="no">ไม่ใช้</td>':v===undefined?'<td>·</td>':v===0?'<td class="no">n&lt;5</td>':`<td class="${bin(v[2])} ${v[1]<30?'few':''}"><b>${v[2]}</b><small>${v[1]}</small></td>`;
-const org=o=>o.replace('Staphylococcus, coagulase negative','CoNS (มักปนเปื้อน)').replace('Staphylococcus aureus ','S. aureus ');
+const org=o=>o.replace('Staphylococcus, coagulase negative','CoNS (มักเป็น contaminant)').replace('Staphylococcus aureus ','S. aureus ');
 const table=()=>{const k=$('ty').value+'|'+$('ts').value,t=T[k];let h='';
- for(const[nm,cols,gp]of[['แกรมลบ',GN,false],['แกรมบวก',GP,true]]){const os=Object.keys(t.o).filter(o=>isGP(o)===gp);if(!os.length)continue;
+ for(const[nm,cols,gp]of[['Gram-negative',GN,false],['Gram-positive',GP,true]]){const os=Object.keys(t.o).filter(o=>isGP(o)===gp);if(!os.length)continue;
   const cs=cols.filter(a=>os.some(o=>t.o[o].d[a]!==undefined&&!nr(o,a)));
-  h+=`<h2>${nm}</h2><div class="scroll"><table class="mx"><thead><tr><th class="name">เชื้อ</th>${cs.map(a=>`<th>${DN[a]}</th>`).join('')}</tr></thead><tbody>${os.map(o=>`<tr><td class="name">${org(o)}<small>${t.o[o].n} เชื้อ</small></td>${cs.map(a=>cell(o,a,t.o[o].d[a])).join('')}</tr>`).join('')}</tbody></table></div>`}
- h+=`<p class="small">รวม ${t.N} เชื้อ แสดงเฉพาะชนิดที่พบตั้งแต่ 5 เชื้อ อีก ${t.oth} เชื้อเป็นชนิดที่พบน้อยกว่านั้น จุดกลางช่องหมายถึงไม่มีผลทดสอบ${$('ty').value==='2026'?' ข้อมูลปี 2569 ยังไม่มีผล co-trimoxazole, vancomycin, nitrofurantoin, fosfomycin และ colistin':''} IPM ใน Proteus ไวต่ำตามธรรมชาติ ให้ดู meropenem</p>`;
+  h+=`<h2>${nm}</h2><div class="scroll"><table class="mx"><thead><tr><th class="name">Organism</th>${cs.map(a=>`<th>${DN[a]}</th>`).join('')}</tr></thead><tbody>${os.map(o=>`<tr><td class="name">${org(o)}<small>${t.o[o].n} isolates</small></td>${cs.map(a=>cell(o,a,t.o[o].d[a])).join('')}</tr>`).join('')}</tbody></table></div>`}
+ h+=`<p class="small">รวม ${t.N} isolates แสดงเฉพาะ species ที่พบตั้งแต่ 5 isolates อีก ${t.oth} isolates เป็น species ที่พบน้อยกว่านั้น จุดกลางช่องหมายถึงไม่มีผล susceptibility.${$('ty').value==='2026'?' ข้อมูลปี 2569 ยังไม่มีผล co-trimoxazole, vancomycin, nitrofurantoin, fosfomycin และ colistin':''} Imipenem ใน Proteus มี intrinsic low susceptibility ให้ดู meropenem</p>`;
  $('tab').innerHTML=h};
 const trend=()=>{const o=$('to').value;let h='';for(const a of[...new Set([...(isGP(o)?GP:GN)])]){if(nr(o,a))continue;let r='';for(const y of[2026,2025,2024]){const v=T[y+'|All'].o[o]&&T[y+'|All'].o[o].d[a];if(v)r+=row(y,v[2],v[1])}if(r)h+=`<div class="tr"><b>${DN[a]}</b><div class="loc">${r}</div></div>`}
- $('trend').innerHTML=h+'<p class="small">ทุกสิ่งส่งตรวจ วิธีนับของปี 2567 และ 2568 อาจต่างจากปี 2569 ที่นับเฉพาะเชื้อแรกของผู้ป่วย</p>'};
+ $('trend').innerHTML=h+'<p class="small">All specimens. วิธีนับของปี 2567 และ 2568 อาจต่างจากปี 2569 ที่นับเฉพาะ first isolate ของผู้ป่วย</p>'};
 
 /* ---------- ขนาดยาตามไต ---------- */
 const renal=()=>{const c=ctx();
- $('crbox').innerHTML=c.age!==null&&c.age<18?'<div class="msg stop"><b>แอปนี้ใช้กับผู้ใหญ่เท่านั้น</b></div>':c.dia?'<div class="msg stop"><b>ฟอกไตหรือ AKI</b>ตารางนี้ใช้ไม่ได้ ปรึกษาเภสัชกร</div>':c.cr!==null?`<div class="cr"><b>CrCl ${c.cr} มล./นาที</b><br>ช่องสีเขียวคือขนาดที่ตรงกับค่านี้ <a href="#pick">แก้ค่าที่กรอก</a></div>`:`<div class="cr">ยังไม่มีค่า CrCl <a href="#pick">กรอกอายุ เพศ น้ำหนัก และ creatinine</a> แล้วขนาดที่ตรงจะถูกเน้นให้</div>`;
+ $('crbox').innerHTML=c.age!==null&&c.age<18?'<div class="msg stop"><b>แอปนี้ใช้กับผู้ใหญ่เท่านั้น</b></div>':c.dia?'<div class="msg stop"><b>Dialysis หรือ AKI</b>ตารางนี้ใช้ไม่ได้ ปรึกษาเภสัชกร</div>':c.cr!==null?`<div class="cr"><b>CrCl ${c.cr} mL/min</b><br>ช่องสีเขียวคือ dose ที่ตรงกับค่านี้ <a href="#pick">แก้ค่าที่กรอก</a></div>`:`<div class="cr">ยังไม่มีค่า CrCl <a href="#pick">กรอกอายุ เพศ น้ำหนัก และ creatinine</a> แล้ว dose ที่ตรงจะถูกเน้นให้</div>`;
  $('dose').innerHTML=Object.entries(D).map(([id,d])=>{const k=c.cr!==null?d.b.findIndex(x=>c.cr>=x[0]):-1;
   return`<div class="tr"><div><b>${d.n}</b><br><span class="small">${ref(...d.r)}</span></div><table class="dz"><tbody>${d.b.map((x,j)=>{const hi=j?d.b[j-1][0]-1:null,rg=d.b.length===1?'ทุกค่า':hi===null?`${x[0]} ขึ้นไป`:x[0]===0?`ต่ำกว่า ${hi+1}`:`${x[0]} ถึง ${hi}`;return`<tr><td style="width:120px" class="${j===k?'cur':''}">${rg}</td><td class="${j===k?'cur':''}">${x[1]}</td></tr>`}).join('')}</tbody></table></div>`}).join('')};
 
 /* ---------- PTC ---------- */
 const X={"CROns": [34, 89], "ETP": [34, 34], "MEM": [34, 34], "IPM": [34, 34], "TZP": [31, 33], "AMK": [26, 34], "AMC": [22, 34], "GEN": [8, 22], "CIP": [0, 33]};
 const ptc=()=>{const E=k=>T[k].o['Escherichia coli'],ks=['2024|All','2025|All','2026|All','2026all|All'];
- const ce=(k,a)=>{const v=E(k).d[a];if(!v)return'<td>ไม่มีผล</td>';const w=wilson(v[0],v[1]);return`<td><b>${v[2]}%</b> (${w[0]} ถึง ${w[1]})<br><span class="small">n ${v[1]}</span></td>`};
+ const ce=(k,a)=>{const v=E(k).d[a];if(!v)return'<td>ไม่มีผล</td>';const w=wilson(v[0],v[1]);return`<td><b>${v[2]}%</b> (${w[0]} ถึง ${w[1]}) <br><span class="small">n ${v[1]}</span></td>`};
  const bar=(n,s,t)=>`<div class="hb"><span>${n}</span><div class="trk"><i style="width:${100*s/t}%"></i></div><span>${s} จาก ${t}</span></div>`;
  const share=y=>{const t=T[y+'|All'];return Math.round(100*t.o['Escherichia coli'].n/t.N)};
  const cand=[
- ['Ertapenem','ข้อมูลเชื้อสนับสนุน',`E. coli ที่ไม่ไวต่อ ceftriaxone ปี 2569 ไวต่อยานี้ ${X.ETP[0]} จาก ${X.ETP[1]} เชื้อ แนวทาง UTI ไทย 2568 ให้เป็นตัวแรกใน acute pyelonephritis จาก ESBL ที่ไม่มี sepsis และให้วันละครั้งได้ ${ref(1)}`,`แนวทางเชื้อดื้อยาไทย 2569 ให้ใช้หลังพ้น sepsis และ albumin ไม่ต่ำ ${ref(2)} ไม่คลุม Pseudomonas, Acinetobacter และ Enterococcus`],
- ['Meropenem หรือ imipenem','ข้อมูลเชื้อสนับสนุน',`ไวต่อทั้งสองตัว ${X.MEM[0]} จาก ${X.MEM[1]} เชื้อในกลุ่มเดียวกัน แนวทางให้ใช้ใน sepsis ที่เสี่ยง ESBL ${ref(1,2)}`,'ฤทธิ์กว้างมาก ควรมีเกณฑ์อนุมัติและทบทวนเมื่อผลเพาะเชื้อออก'],
- ['Amikacin','สนับสนุนบางส่วน',`ไว ${X.AMK[0]} จาก ${X.AMK[1]} เชื้อในกลุ่มเดียวกัน เป็นทางเลือกรองใน UTI ทั้งสองแนวทาง ${ref(1,2)}`,`E. coli ไวลดจาก 97% เหลือ 91% ต้องถามห้องแล็บเรื่องเกณฑ์แปลผล ${ref(9)} ต้องติดตามไต และไม่ใช้เดี่ยวนอก UTI ${ref(3)}`],
- ['Piperacillin/ tazobactam','สนับสนุนบางส่วน',`ไว ${X.TZP[0]} จาก ${X.TZP[1]} เชื้อในกลุ่มเดียวกัน แนวทางให้ใช้ใน CA-UTI และเมื่อเสี่ยง Pseudomonas ${ref(1)}`,`Invasive ESBL infection มีอัตราตายสูงกว่า meropenem ในการศึกษา MERINO (12.3% เทียบ 3.7%) ${ref(2)} และ รพ. พบ Pseudomonas เพียงปีละ 12 ถึง 13 เชื้อ`],
- ['Nitrofurantoin และ fosfomycin','ข้อมูลยังไม่พอ',`แนวทางให้เป็นตัวแรกใน cystitis รวมถึงจาก ESBL ${ref(1,2)} ช่วยลดการใช้ carbapenem`,'ยังไม่มีผลทดสอบทั้งสองตัว ต้องได้ผลก่อนอ้างความไวของ รพ.'],
- ['Vancomycin','ข้อมูลยังไม่พอ',`แนวทางใช้ใน severe SSTI และเมื่อเสี่ยง MRSA ${ref(5)}`,'พบ MRSA 5 เชื้อในปี 2567 และน้อยกว่า 5 เชื้อในปี 2568 และ 2569'],
- ['Colistin และ ceftazidime/ avibactam','ข้อมูลเชื้อยังไม่สนับสนุน','ใช้กับเชื้อดื้อ carbapenem ซึ่ง รพ. พบน้อยมาก','A. baumannii ปีละ 7 ถึง 8 เชื้อ และน้อยกว่า 5 ในปี 2569 ควรมีช่องทางปรึกษาและส่งต่อแทน']];
- $('p-ptc').innerHTML=`<h1>E. coli ใน รพ.ร้องกวาง ราว 4 ใน 10 ไม่ไวต่อ ceftriaxone</h1>
+ ['Ertapenem','Supported',`Ceftriaxone non-susceptible E. coli ปี 2569 susceptible ต่อยานี้ ${X.ETP[0]} จาก ${X.ETP[1]} isolates. Guideline UTI ไทย 2568 ให้เป็น first-line ใน acute pyelonephritis จาก ESBL ที่ไม่มี sepsis และให้ once daily ได้ ${ref(1)}`,`Guideline MDR gram-negative ไทย 2569 ให้ใช้หลังพ้น sepsis และ albumin ไม่ต่ำ ${ref(2)} ไม่ cover Pseudomonas, Acinetobacter และ Enterococcus`],
+ ['Meropenem หรือ imipenem','Supported',`Susceptible ต่อทั้งสองตัว ${X.MEM[0]} จาก ${X.MEM[1]} isolates ในกลุ่มเดียวกัน. Guideline ให้ใช้ใน sepsis ที่เสี่ยง ESBL ${ref(1,2)}`,'Very broad spectrum ควรมีเกณฑ์อนุมัติและทบทวนเมื่อ culture result ออก'],
+ ['Amikacin','Partially supported',`Susceptible ${X.AMK[0]} จาก ${X.AMK[1]} isolates ในกลุ่มเดียวกัน เป็น alternative ใน UTI ทั้งสอง guideline ${ref(1,2)}`,`E. coli susceptibility ลดจาก 97% เหลือ 91% ต้องถาม lab เรื่อง breakpoint ${ref(9)} ต้อง monitor renal function และไม่ใช้เป็น monotherapy นอก UTI ${ref(3)}`],
+ ['Piperacillin/ tazobactam','Partially supported',`Susceptible ${X.TZP[0]} จาก ${X.TZP[1]} isolates ในกลุ่มเดียวกัน. Guideline ให้ใช้ใน CA-UTI และเมื่อเสี่ยง Pseudomonas ${ref(1)}`,`Invasive ESBL infection มี mortality สูงกว่า meropenem ใน MERINO trial (12.3% เทียบ 3.7%) ${ref(2)} และ รพ. พบ Pseudomonas เพียงปีละ 12 ถึง 13 isolates`],
+ ['Nitrofurantoin และ fosfomycin','Insufficient data',`Guideline ให้เป็น first-line ใน cystitis รวมถึงจาก ESBL ${ref(1,2)} ช่วยลดการใช้ carbapenem`,'ยังไม่มีผล susceptibility ทั้งสองตัว ต้องได้ผลก่อนอ้าง susceptibility ของ รพ.'],
+ ['Vancomycin','Insufficient data',`Guideline ใช้ใน severe SSTI และเมื่อเสี่ยง MRSA ${ref(5)}`,'พบ MRSA 5 isolates ในปี 2567 และน้อยกว่า 5 isolates ในปี 2568 และ 2569'],
+ ['Colistin และ ceftazidime/ avibactam','Not supported','ใช้กับ carbapenem-resistant organism ซึ่ง รพ. พบน้อยมาก','A. baumannii ปีละ 7 ถึง 8 isolates และน้อยกว่า 5 ในปี 2569 ควรมีช่องทาง consult และ refer แทน']];
+ $('p-ptc').innerHTML=`<h1>E. coli ใน รพ.ร้องกวาง ราว 4 ใน 10 เป็น ceftriaxone non-susceptible</h1>
  <p class="lead">ข้อมูลประกอบการพิจารณาเพิ่มยาตามศักยภาพ เสนอคณะกรรมการเภสัชกรรมและการบำบัดระดับจังหวัด (ฉบับร่าง)</p>
  <p class="small noprint" id="pr"></p>
- <div class="big"><div><b>${share(2024)}% ถึง ${share(2026)}%</b><span>ของเชื้อที่พบเป็น E. coli (${E('2024|All').n}, ${E('2025|All').n} และ ${E('2026|All').n} เชื้อ ในปี 2567, 2568 และ 2569)</span></div><div><b>${X.CROns[0]} จาก ${X.CROns[1]}</b><span>E. coli ปี 2569 ไม่ไวต่อ ceftriaxone (${Math.round(100*X.CROns[0]/X.CROns[1])}%)</span></div><div><b>${X.ETP[0]} จาก ${X.ETP[1]}</b><span>เชื้อกลุ่มนี้ยังไวต่อ ertapenem และ meropenem</span></div></div>
- <h2>ยาที่ยังใช้ได้กับ E. coli ที่ไม่ไวต่อ ceftriaxone</h2>
- <p class="small">ปี 2569 (ม.ค. ถึง ส.ค.) เชื้อแรกของผู้ป่วยแต่ละคน ทุกสิ่งส่งตรวจ</p>
+ <div class="big"><div><b>${share(2024)}% ถึง ${share(2026)}%</b><span>ของ isolates ที่พบเป็น E. coli (${E('2024|All').n}, ${E('2025|All').n} และ ${E('2026|All').n} isolates ในปี 2567, 2568 และ 2569)</span></div><div><b>${X.CROns[0]} จาก ${X.CROns[1]}</b><span>E. coli ปี 2569 เป็น ceftriaxone non-susceptible (${Math.round(100*X.CROns[0]/X.CROns[1])}%)</span></div><div><b>${X.ETP[0]} จาก ${X.ETP[1]}</b><span>กลุ่มนี้ยัง susceptible ต่อ ertapenem และ meropenem</span></div></div>
+ <h2>ยาที่ยัง active ต่อ ceftriaxone non-susceptible E. coli</h2>
+ <p class="small">ปี 2569 (ม.ค. ถึง ส.ค.) First isolate ของผู้ป่วยแต่ละคน all specimens</p>
  ${[['Ertapenem','ETP'],['Meropenem','MEM'],['Piperacillin/tazobactam','TZP'],['Amikacin','AMK'],['Amoxicillin/clavulanate','AMC'],['Gentamicin','GEN'],['Ciprofloxacin','CIP']].map(([n,k])=>bar(n,...X[k])).join('')}
- <h2>ความไวของ E. coli รายปี</h2>
- <div class="scroll"><table class="stack"><thead><tr><th>ยา</th><th>2567</th><th>2568</th><th>2569 เชื้อแรก</th><th>2569 ทุกเชื้อ</th></tr></thead><tbody>
- ${['CRO','CIP','SXT','GEN','AMC','AMK','TZP','ETP'].map(a=>`<tr><td><b>${DN[a]}</b></td>${ks.map((k,j)=>ce(k,a).replace('<td>',`<td data-l="${['2567','2568','2569 เชื้อแรก','2569 ทุกเชื้อ'][j]}">`)).join('')}</tr>`).join('')}</tbody></table></div>
- <p class="small">วงเล็บคือช่วงเชื่อมั่น 95% (Wilson) ปี 2569 แสดงสองวิธีนับ เพราะเอกสารปี 2567 และ 2568 ไม่บอกว่าใช้วิธีใด Ertapenem ปี 2567 และ 2568 ทดสอบเฉพาะบางเชื้อ</p>
+ <h2>E. coli susceptibility รายปี</h2>
+ <div class="scroll"><table class="stack"><thead><tr><th>ยา</th><th>2567</th><th>2568</th><th>2569 first isolate</th><th>2569 all isolates</th></tr></thead><tbody>
+ ${['CRO','CIP','SXT','GEN','AMC','AMK','TZP','ETP'].map(a=>`<tr><td><b>${DN[a]}</b></td>${ks.map((k,j)=>ce(k,a).replace('<td>',`<td data-l="${['2567','2568','2569 first isolate','2569 all isolates'][j]}">`)).join('')}</tr>`).join('')}</tbody></table></div>
+ <p class="small">วงเล็บคือ 95% confidence interval (Wilson) ปี 2569 แสดงสองวิธีนับ เพราะเอกสารปี 2567 และ 2568 ไม่บอกว่าใช้วิธีใด Ertapenem ปี 2567 และ 2568 ทดสอบเฉพาะบาง isolates</p>
  <h2>ยาที่ควรนำมาพิจารณา</h2>
- <div class="scroll"><table class="stack"><thead><tr><th style="width:16%">ยา</th><th style="width:14%">ข้อมูล รพ.</th><th>เหตุผลสนับสนุน</th><th>ข้อจำกัด</th></tr></thead><tbody>${cand.map(r=>`<tr><td><b>${r[0]}</b></td><td data-l="ข้อมูล รพ.">${r[1]}</td><td data-l="สนับสนุน">${r[2]}</td><td data-l="ข้อจำกัด">${r[3]}</td></tr>`).join('')}</tbody></table></div>
- <p class="small">ตารางนี้ไม่ได้หมายความว่า รพ. ยังไม่มียาเหล่านี้ ต้องเทียบกับบัญชียาจริงก่อน</p>
+ <div class="scroll"><table class="stack"><thead><tr><th style="width:16%">ยา</th><th style="width:14%">Local data</th><th>เหตุผลสนับสนุน</th><th>ข้อจำกัด</th></tr></thead><tbody>${cand.map(r=>`<tr><td><b>${r[0]}</b></td><td data-l="Local data">${r[1]}</td><td data-l="สนับสนุน">${r[2]}</td><td data-l="ข้อจำกัด">${r[3]}</td></tr>`).join('')}</tbody></table></div>
+ <p class="small">ตารางนี้ไม่ได้หมายความว่า รพ. ยังไม่มียาเหล่านี้ ต้องเทียบกับ hospital formulary จริงก่อน</p>
  <h2>ข้อมูลที่ต้องเพิ่มก่อนยื่น</h2>
- <ul><li>บัญชียาปัจจุบันของ รพ. และประเภทในบัญชียาหลักแห่งชาติของยาที่ขอ</li><li>จำนวนผู้ป่วยที่ต้องส่งต่อหรือยืมยาเพราะไม่มียา และปริมาณที่คาดว่าจะใช้</li><li>ผล co-trimoxazole, nitrofurantoin, fosfomycin และ vancomycin ปี 2569</li><li>เกณฑ์แปลผลที่ห้องแล็บใช้ และวิธีนับเชื้อซ้ำในตารางปี 2567 และ 2568</li><li>ระบบกำกับการใช้ยา ผู้อนุมัติ และการทบทวนเมื่อผลเพาะเชื้อออก</li></ul>
+ <ul><li>Hospital formulary ปัจจุบัน และประเภทในบัญชียาหลักแห่งชาติของยาที่ขอ</li><li>จำนวนผู้ป่วยที่ต้อง refer หรือยืมยาเพราะไม่มียา และปริมาณที่คาดว่าจะใช้</li><li>ผล co-trimoxazole, nitrofurantoin, fosfomycin และ vancomycin ปี 2569</li><li>Breakpoint ที่ lab ใช้ และวิธีนับ duplicate isolates ใน antibiogram ปี 2567 และ 2568</li><li>ระบบกำกับการใช้ยา ผู้อนุมัติ และการทบทวนเมื่อ culture result ออก</li></ul>
  <h2>ข้อจำกัดของข้อมูล</h2>
- <p>ข้อมูลมาจากผู้ป่วยที่แพทย์ส่งเพาะเชื้อเท่านั้น จึงอาจดื้อยามากกว่าผู้ป่วยทั้งหมด ไม่มีข้อมูลอาการ ผลการรักษา หรือว่าติดเชื้อจากชุมชนหรือใน รพ. ตัวเลขบอกความไวของเชื้อ ไม่ได้พิสูจน์ว่าการเพิ่มยาจะทำให้ผลการรักษาดีขึ้น</p>
- <p class="small">อ้างอิง [1] แนวทางเวชปฏิบัติ UTI ไทย พ.ศ. 2568 [2] แนวทางการรักษาเชื้อแกรมลบดื้อยาหลายขนาน สมาคมโรคติดเชื้อฯ พ.ศ. 2569 [3] UCSF Adult Antimicrobial Dosing [5] IDSA SSTI 2014 [9] CLSI aminoglycoside breakpoints 2023</p>
+ <p>ข้อมูลมาจากผู้ป่วยที่แพทย์ส่ง culture เท่านั้น จึงอาจมี resistance มากกว่าผู้ป่วยทั้งหมด ไม่มีข้อมูล clinical presentation, treatment outcome หรือว่าเป็น community-acquired หรือ hospital-acquired infection ตัวเลขบอก susceptibility ของเชื้อ ไม่ได้พิสูจน์ว่าการเพิ่มยาจะทำให้ treatment outcome ดีขึ้น</p>
+ <p class="small">References [1] แนวทางเวชปฏิบัติ UTI ไทย พ.ศ. 2568 [2] แนวทางการรักษาเชื้อแกรมลบดื้อยาหลายขนาน สมาคมโรคติดเชื้อฯ พ.ศ. 2569 [3] UCSF Adult Antimicrobial Dosing [5] IDSA SSTI 2014 [9] CLSI aminoglycoside breakpoints 2023</p>
  <div class="sign"><div>แพทย์ผู้ทบทวน / วันที่</div><div>เภสัชกรผู้ทบทวน / วันที่</div></div>`;
  let top=false;try{top=window.self===window.top}catch(e){}
  if(top&&typeof window.print==='function'){$('pr').innerHTML='<button type="button" id="prb">พิมพ์ A4</button>';$('prb').onclick=()=>window.print()}else $('pr').textContent='หน้านี้พิมพ์จากในแชตไม่ได้ ใช้ไฟล์ PDF แทน'};
@@ -402,19 +402,19 @@ const form=()=>{$('form').innerHTML=FL.map(k=>`<div class="tr"><b>${D[k].n}</b><
 const saveF=()=>{try{localStorage.setItem(FK,JSON.stringify(FM))}catch(e){}};
 $('form').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const{k,v}=b.dataset;v?FM[k]=v:delete FM[k];saveF();form();const n=document.querySelector(`#form button[data-k="${k}"][data-v="${v}"]`);n&&n.focus();pick();snap()});
 $('rs').onclick=()=>{FM={};saveF();form();pick()};
-$('cp').onclick=()=>{const t='บัญชียาปฏิชีวนะ รพ.ร้องกวาง\n'+FL.map(k=>`${D[k].n}: ${FT[FM[k]]||'ไม่ระบุ'}`).join('\n');
+$('cp').onclick=()=>{const t='Antibiotic formulary รพ.ร้องกวาง\n'+FL.map(k=>`${D[k].n}: ${FT[FM[k]]||'ไม่ระบุ'}`).join('\n');
  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{$('cpn').textContent='คัดลอกแล้ว'}).catch(()=>{$('cpn').textContent='เครื่องนี้ไม่ให้คัดลอก ลองเปิดในเบราว์เซอร์อื่น'})};
 
 /* ---------- แหล่งอ้างอิง ---------- */
 const R=[['แนวทางเวชปฏิบัติการรักษาโรคติดเชื้อทางเดินปัสสาวะ พ.ศ. 2568 สมาคมโรคติดเชื้อแห่งประเทศไทยและคณะ','https://idthai.org/2015/files_upload/files/clinical%20practice%20guideline%20UTIs%202568_final.pdf'],
-['แนวทางการรักษาเชื้อแกรมลบดื้อยาหลายขนาน สมาคมโรคติดเชื้อแห่งประเทศไทย 16 ต.ค. 2569 (ไม่ครอบคลุมการให้ยาก่อนรู้ผลเพาะเชื้อ)','https://www2.rcpt.org/web/media/content/file/2026/10/CF-1108-Guidance_for_the_Treatment_of_MDR_GNB-2610211115387aY7Bn.pdf'],
+['แนวทางการรักษาเชื้อแกรมลบดื้อยาหลายขนาน สมาคมโรคติดเชื้อแห่งประเทศไทย 16 ต.ค. 2569 (ไม่ครอบคลุม empiric therapy)','https://www2.rcpt.org/web/media/content/file/2026/10/CF-1108-Guidance_for_the_Treatment_of_MDR_GNB-2610211115387aY7Bn.pdf'],
 ['UCSF Adult Antimicrobial Dosing, Non-Dialysis','https://idmp.ucsf.edu/adult-antimicrobial-dosing-non-dialysis'],
 ['Surviving Sepsis Campaign Adult Guidelines 2026','https://survivingsepsis.org/survivingsepsiscampaign/guidelines-and-resources/surviving-sepsis-campaign-adult-guidelines'],
 ['IDSA Practice Guidelines for Skin and Soft Tissue Infections 2014','https://academic.oup.com/cid/article/59/2/e10/2895845'],
 ['ATS/IDSA Community-acquired Pneumonia Clinical Pathway','https://www.idsociety.org/globalassets/idsa/practice-guidelines/community-acquired-pneumonia-in-adults/cap-clinical-pathway-final-online.pdf'],
 ['CDC Clinical Overview: Treatment of Melioidosis','https://www.cdc.gov/melioidosis/treatment'],
-['การทำ cumulative antibiogram ตามแนว CLSI M39 (บทความทบทวน)','https://pmc.ncbi.nlm.nih.gov/articles/PMC9580356'],
-['เกณฑ์แปลผล aminoglycoside ใหม่ของ CLSI ปี 2023 (บทความทบทวน)','https://pmc.ncbi.nlm.nih.gov/articles/PMC9969732'],
+['Cumulative antibiogram ตามแนว CLSI M39 (review article)','https://pmc.ncbi.nlm.nih.gov/articles/PMC9580356'],
+['CLSI aminoglycoside breakpoints ใหม่ ปี 2023 (review article)','https://pmc.ncbi.nlm.nih.gov/articles/PMC9969732'],
 ['WHO AWaRe Antibiotic Book, infographics 2022: community-acquired pneumonia','']];
 $('refs').innerHTML=R.map(r=>`<li>${r[1]?`<a href="${r[1]}" target="_blank" rel="noopener">${r[0]}</a>`:r[0]}</li>`).join('');
 
