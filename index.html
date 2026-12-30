@@ -49,7 +49,7 @@ button{min-height:44px;padding:6px 16px;border-radius:6px;border:1px solid var(-
 .blk{margin:0 0 26px}.blk>h2{margin:0 0 2px}.blk>p{color:var(--mut);margin-bottom:8px}
 .blk.now>h2:after{content:"ตรงกับข้อมูลที่กรอก";font-size:14px;font-weight:600;background:var(--acc);color:var(--bg);padding:2px 9px;border-radius:12px;margin-left:10px;white-space:nowrap}
 .rx{border-top:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:4px 26px}
-.rx.off{opacity:.62}.rx .ds{font-size:17px}.rx .nt{font-size:14.5px;color:var(--mut)}
+.rx .ds{font-size:17px}.rx .nt{font-size:14.5px;color:var(--mut)}
 .tag{font-size:13px;font-weight:600;padding:1px 8px;border-radius:10px;background:var(--no);white-space:nowrap}.tag.y{background:var(--hi)}.tag.n{background:var(--lo)}
 .loc{font-size:14.5px;line-height:1.5}.loc .row{display:grid;grid-template-columns:44px minmax(0,1fr) 92px;gap:8px;align-items:center}
 .trk{height:12px;background:var(--no);border-radius:2px;overflow:hidden}.trk i{display:block;height:100%;background:var(--acc)}.trk.few i{opacity:.55}
@@ -63,6 +63,12 @@ th,td{padding:7px 8px;text-align:left;vertical-align:top;border-bottom:1px solid
 .hi{background:var(--hi)}.mi{background:var(--mi)}.lo{background:var(--lo)}.no{background:var(--no);font-size:13px}td.few,.key .few{outline:2px dashed var(--mut);outline-offset:-3px}
 .tr{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 16px;border-top:1px solid var(--line);padding:8px 0}.tr .loc{max-width:560px}
 .cr{background:var(--band);padding:14px 18px;border-radius:6px;margin-bottom:18px}.cr b{font-size:24px}
+/* ยาที่ไม่มีใน รพ.: ตัวเล็กและเบากว่า แต่มีป้ายกำกับเสมอ */
+.rx.off,.tr.off,.cols.off{color:var(--mut)}.rx.off{padding:8px 0}
+.rx.off h3{font-size:14.5px;font-weight:600;margin:0}.rx.off .ds{font-size:14px;line-height:1.45}.rx.off .nt,.rx.off .loc,.tr.off .loc{font-size:13px;line-height:1.4}
+.off .tag{font-size:12px;color:var(--ink)}.off .trk{height:7px}
+.tr.off{padding:5px 0;font-size:13.5px}.tr.off>b,.tr.off>div>b{font-weight:600}.tr.off td{padding:3px 8px}.tr.off .small{font-size:13px}.cols.off{font-size:13.5px}.cols.off li{margin-bottom:2px}
+.mx thead th.off{font-size:12px;font-weight:400}.mx thead th.off small{display:block;font-size:12px;white-space:nowrap}.mx td.off b{font-size:13.5px;font-weight:400}.mx td.off small,.mx td.off.no{font-size:12px}
 .dz td.cur{background:var(--hi);font-weight:600}
 .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-width:420px}.seg button{padding:6px 4px;width:100%}.seg button{background:transparent;color:var(--ink);border-color:var(--mut);font-weight:400}.seg button[aria-pressed=true]{background:var(--acc);color:var(--bg);font-weight:700}
 .big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;background:var(--band);padding:16px 18px;margin:14px 0 18px}.big b{display:block;font-size:34px;line-height:1.15}.big span{font-size:14.5px}
@@ -93,7 +99,7 @@ main{padding:18px 16px 48px}h1{font-size:26px}
 :root{--bg:#fff!important;--ink:#000!important;color-scheme:light}
 #side,#bar,.noprint,#shade{display:none!important}#shell{display:block}main{padding:0;max-width:none}
 body{font-size:12.5px;line-height:1.5}#notice{background:#fff;color:#000;border:1px solid #000;padding:4px 8px;font-size:12px;margin-bottom:10px}
-h1{font-size:20px}h2{font-size:15px;margin:14px 0 4px}h3{font-size:13.5px}p,ul{max-width:none;margin-bottom:6px}li{margin-bottom:2px}
+h1{font-size:20px}h2{font-size:15px;margin:14px 0 4px}h3{font-size:13.5px}.rx.off h3{font-size:11.5px}.mx td.off b{font-size:11px}p,ul{max-width:none;margin-bottom:6px}li{margin-bottom:2px}
 .small{font-size:11px}th,td{padding:3px 5px;font-size:12px}thead th{font-size:11.5px}.big{padding:8px 12px;margin:8px 0}.big b{font-size:22px}.big span{font-size:12px}.hb{grid-template-columns:150px minmax(0,1fr) 90px;padding:1px 0}.hb .trk{height:13px}
 tr,.hb,.big,.sign{break-inside:avoid}h2,h3{break-after:avoid}.trk,.trk i,.c,.big{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }/*END*/
@@ -110,7 +116,7 @@ tr,.hb,.big,.sign{break-inside:avoid}h2,h3{break-after:avoid}.trk,.trk i,.c,.big
   <a href="#formulary">Hospital formulary</a>
   <a href="#method">วิธีคิดและ references</a>
   <a href="#admin">Admin log in</a>
-  <div class="ver">รุ่น 0.4.0 beta<br>30 ธ.ค. 2569<br>Antibiogram ม.ค. 2567 ถึง ส.ค. 2569</div>
+  <div class="ver">รุ่น 0.4.1 beta<br>30 ธ.ค. 2569<br>Antibiogram ม.ค. 2567 ถึง ส.ค. 2569</div>
 </nav>
 <div id="shade" hidden></div>
 <main>
@@ -310,6 +316,7 @@ const API='https://script.google.com/macros/s/AKfycbyZ7yHR2Y3EnhNZQ9JUi04_cKBogY
 try{localStorage.removeItem('rk-atb-formulary-v1');const o=JSON.parse(localStorage.getItem(FK));if(API&&o&&o.f){FM=clean(o.f);FAT=String(o.at||'')}}catch(e){}
 function clean(f){const o={};for(const k in D)if(f&&(f[k]==='y'||f[k]==='n'))o[k]=f[k];return o}
 const base=id=>({GEN1:'GEN',AMK1:'AMK'}[id]||id);
+const off=id=>FM[base(id)]==='n'?'off':'';
 const av=id=>({y:'<span class="tag y">มีใน รพ.</span>',n:'<span class="tag n">ไม่มีใน รพ.</span>'}[FM[base(id)]]||'');
 /* ข้อมูลเชื้อของ รพ. */
 const row=(y,p,n)=>`<div class="row"><span>${YR[y]}</span><div class="trk ${n<30?'few':''}"><i style="width:${p}%"></i></div><span>${p}% (n ${n})</span></div>`;
@@ -321,7 +328,7 @@ const local=(id,sp)=>{const d=D[id];if(!sp)return'';
  const key=d.k==='CARB'?'MEM':d.k,e=T['2026|'+sp].o['Escherichia coli'],x=e&&(e.d[key]),old=!x&&T['2025|'+sp].o['Escherichia coli'],xo=old&&old.d[key];
  const z=x||xo;return`<div class="loc"><b>Estimated coverage ใน ${SP[sp]} ของ รพ.</b>${h}${z&&sp!=='Pus'?`E. coli susceptible ${z[2]}% (n ${z[1]}, ปี ${x?'2569':'2568'})`:''}</div>`};
 const rx=(it,c,sp)=>{const d=D[it.d],o=dose(it.d,c);
- return`<div class="rx ${FM[base(it.d)]==='n'?'off':''}"><div><h3>${d.n} ${av(it.d)}</h3><div class="ds">${c.dia?'AKI หรือ dialysis: '+ASK+'เรื่อง dose':o.t}</div><div class="nt">${[it.t,d.t].filter(Boolean).join(' · ')} ${ref(...d.r)}</div></div>${local(it.d,sp)}</div>`};
+ return`<div class="rx ${off(it.d)}"><div><h3>${d.n} ${av(it.d)}</h3><div class="ds">${c.dia?'AKI หรือ dialysis: '+ASK+'เรื่อง dose':o.t}</div><div class="nt">${[it.t,d.t].filter(Boolean).join(' · ')} ${ref(...d.r)}</div></div>${local(it.d,sp)}</div>`};
 const pick=()=>{const c=ctx(),s=S[c.syn];$('pregbox').hidden=c.sex==='m';let h='';
  const m=(t,x='')=>`<div class="msg ${x}">${t}</div>`;
  if(c.age!==null&&c.age<18){$('out').innerHTML=m('<b>แอปนี้ใช้กับผู้ใหญ่เท่านั้น</b>อายุต่ำกว่า 18 ปี ให้ปรึกษากุมารแพทย์หรือเภสัชกร','stop');return}
@@ -351,22 +358,24 @@ const DN={AMP:'Ampicillin',AMC:'Amoxi/clav',CZO:'Cefazolin',CRO:'Ceftriaxone',CA
 const isGP=o=>/^(Staph|Strep|Entero[cC]occ)/.test(o);
 const NR=[[/Klebsiella/,['AMP']],[/Enterobacter|aerogenes|freundii|Serratia/,['AMP','AMC','CZO']],[/Proteus/,['CST','IPM']],[/Morganella/,['AMP','AMC','CZO','CST','IPM']],[/Pseudomonas/,['AMP','AMC','CZO','CRO','ETP','SXT']],[/Acinetobacter/,['AMP','AMC','CZO','ETP']],[/Salmonella/,['GEN','AMK','CZO']],[/Enterococcus/,['CRO','CLI','GEN','SXT','ERY','OXA']],[/MRSA/,['OXA','CRO','PEN','AMP']],[/Strep/,['GEN','CIP','SXT','OXA']]];
 const nr=(o,a)=>NR.some(([r,l])=>r.test(o)&&l.includes(a));
-const cell=(o,a,v)=>nr(o,a)?'<td class="no">ไม่ใช้</td>':v===undefined?'<td>·</td>':v===0?'<td class="no">n&lt;5</td>':`<td class="${bin(v[2])} ${v[1]<30?'few':''}"><b>${v[2]}</b><small>${v[1]}</small></td>`;
+/* Amoxi/clav ในตารางคือทั้ง PO และ inj ตัวเล็กเมื่อไม่มีทั้งคู่ */
+const offA=a=>a==='AMC'?(['AMCp','AMCi'].every(off)?'off':''):off(a);
+const cell=(o,a,v)=>nr(o,a)?`<td class="no ${offA(a)}">ไม่ใช้</td>`:v===undefined?'<td>·</td>':v===0?`<td class="no ${offA(a)}">n&lt;5</td>`:`<td class="${bin(v[2])} ${v[1]<30?'few':''} ${offA(a)}"><b>${v[2]}</b><small>${v[1]}</small></td>`;
 const org=o=>o.replace('Staphylococcus, coagulase negative','CoNS (มักเป็น contaminant)').replace('Staphylococcus aureus ','S. aureus ');
 const table=()=>{const k=$('ty').value+'|'+$('ts').value,t=T[k];let h='';
  for(const[nm,cols,gp]of[['Gram-negative',GN,false],['Gram-positive',GP,true]]){const os=Object.keys(t.o).filter(o=>isGP(o)===gp);if(!os.length)continue;
   const cs=cols.filter(a=>os.some(o=>t.o[o].d[a]!==undefined&&!nr(o,a)));
-  h+=`<h2>${nm}</h2><div class="scroll"><table class="mx"><thead><tr><th class="name">Organism</th>${cs.map(a=>`<th>${DN[a]}</th>`).join('')}</tr></thead><tbody>${os.map(o=>`<tr><td class="name">${org(o)}<small>${t.o[o].n} isolates</small></td>${cs.map(a=>cell(o,a,t.o[o].d[a])).join('')}</tr>`).join('')}</tbody></table></div>`}
+  h+=`<h2>${nm}</h2><div class="scroll"><table class="mx"><thead><tr><th class="name">Organism</th>${cs.map(a=>offA(a)?`<th class="off">${DN[a]}<small>ไม่มีใน รพ.</small></th>`:`<th>${DN[a]}</th>`).join('')}</tr></thead><tbody>${os.map(o=>`<tr><td class="name">${org(o)}<small>${t.o[o].n} isolates</small></td>${cs.map(a=>cell(o,a,t.o[o].d[a])).join('')}</tr>`).join('')}</tbody></table></div>`}
  h+=`<p class="small">รวม ${t.N} isolates แสดงเฉพาะ species ที่พบตั้งแต่ 5 isolates อีก ${t.oth} isolates เป็น species ที่พบน้อยกว่านั้น จุดกลางช่องหมายถึงไม่มีผล susceptibility.${$('ty').value==='2026'?' ข้อมูลปี 2569 ยังไม่มีผล co-trimoxazole, vancomycin, nitrofurantoin, fosfomycin และ colistin.':''} Imipenem ใน Proteus มี intrinsic low susceptibility ให้ดู meropenem</p>`;
  $('tab').innerHTML=h};
-const trend=()=>{const o=$('to').value;let h='';for(const a of[...new Set([...(isGP(o)?GP:GN)])]){if(nr(o,a))continue;let r='';for(const y of[2026,2025,2024]){const v=T[y+'|All'].o[o]&&T[y+'|All'].o[o].d[a];if(v)r+=row(y,v[2],v[1])}if(r)h+=`<div class="tr"><b>${DN[a]}</b><div class="loc">${r}</div></div>`}
+const trend=()=>{const o=$('to').value;let h='';for(const a of[...new Set([...(isGP(o)?GP:GN)])]){if(nr(o,a))continue;let r='';for(const y of[2026,2025,2024]){const v=T[y+'|All'].o[o]&&T[y+'|All'].o[o].d[a];if(v)r+=row(y,v[2],v[1])}if(r)h+=`<div class="tr ${offA(a)}"><b>${DN[a]}${offA(a)?' <span class="tag n">ไม่มีใน รพ.</span>':''}</b><div class="loc">${r}</div></div>`}
  $('trend').innerHTML=h+'<p class="small">All specimens. วิธีนับของปี 2567 และ 2568 อาจต่างจากปี 2569 ที่นับเฉพาะ first isolate ของผู้ป่วย</p>'};
 
 /* ---------- ขนาดยาตามไต ---------- */
 const renal=()=>{const c=ctx();
  $('crbox').innerHTML=c.age!==null&&c.age<18?'<div class="msg stop"><b>แอปนี้ใช้กับผู้ใหญ่เท่านั้น</b></div>':c.dia?'<div class="msg stop"><b>Dialysis หรือ AKI</b>ตารางนี้ใช้ไม่ได้ ปรึกษาเภสัชกร</div>':c.cr!==null?`<div class="cr"><b>CrCl ${c.cr} mL/min</b><br>ช่องสีเขียวคือ dose ที่ตรงกับค่านี้ <a href="#pick">แก้ค่าที่กรอก</a></div>`:`<div class="cr">ยังไม่มีค่า CrCl <a href="#pick">กรอกอายุ เพศ น้ำหนัก และ creatinine</a> แล้ว dose ที่ตรงจะถูกเน้นให้</div>`;
  $('dose').innerHTML=Object.entries(D).map(([id,d])=>{const k=c.cr!==null?d.b.findIndex(x=>c.cr>=x[0]):-1;
-  return`<div class="tr"><div><b>${d.n}</b><br><span class="small">${ref(...d.r)}</span></div><table class="dz"><tbody>${d.b.map((x,j)=>{const hi=j?d.b[j-1][0]-1:null,rg=d.b.length===1?'ทุกค่า':hi===null?`${x[0]} ขึ้นไป`:x[0]===0?`ต่ำกว่า ${hi+1}`:`${x[0]} ถึง ${hi}`;return`<tr><td style="width:120px" class="${j===k?'cur':''}">${rg}</td><td class="${j===k?'cur':''}">${x[1]}</td></tr>`}).join('')}</tbody></table></div>`}).join('')};
+  return`<div class="tr ${off(id)}"><div><b>${d.n}</b>${off(id)?' '+av(id):''}<br><span class="small">${ref(...d.r)}</span></div><table class="dz"><tbody>${d.b.map((x,j)=>{const hi=j?d.b[j-1][0]-1:null,rg=d.b.length===1?'ทุกค่า':hi===null?`${x[0]} ขึ้นไป`:x[0]===0?`ต่ำกว่า ${hi+1}`:`${x[0]} ถึง ${hi}`;return`<tr><td style="width:120px" class="${j===k?'cur':''}">${rg}</td><td class="${j===k?'cur':''}">${x[1]}</td></tr>`}).join('')}</tbody></table></div>`}).join('')};
 
 /* ---------- PTC ---------- */
 const X={"CROns": [34, 89], "ETP": [34, 34], "MEM": [34, 34], "IPM": [34, 34], "TZP": [31, 33], "AMK": [26, 34], "AMC": [22, 34], "GEN": [8, 22], "CIP": [0, 33]};
@@ -412,10 +421,11 @@ const thd=t=>{const m=/^(\d{4})-(\d\d)-(\d\d)T(\d\d:\d\d)/.exec(t||'');return m?
 const setF=o=>{FM=clean(o.f);FAT=String(o.at||'');FST='ok';try{localStorage.setItem(FK,JSON.stringify({f:FM,at:FAT}))}catch(e){}};
 const form=()=>{const n=FL.filter(k=>FM[k]).length;
  $('fst').innerHTML=FST==='none'?'หน้าตัวอย่างนี้ไม่ได้ต่อกับ formulary จริง ดูและตั้งค่าได้ที่หน้าเว็บของแอป':FST==='load'&&!n?'กำลังโหลด formulary':(FST==='err'?`<b>โหลด formulary ล่าสุดไม่ได้</b> ${n?'กำลังแสดงค่าที่เครื่องนี้โหลดไว้ก่อนหน้า':'หน้าเลือกยาจึงยังไม่บอกว่ามียาใดใน รพ.'}<br>`:'')+(n?`ระบุแล้ว ${n} จาก ${FL.length} รายการ${FAT?' อัปเดตล่าสุด '+thd(FAT):''}`:FST==='ok'?'Admin ยังไม่ได้ระบุยาใน formulary':'');
- $('form').innerHTML=FST==='none'?'':[['y','มีใน รพ.'],['n','ไม่มีใน รพ.'],['','ยังไม่ระบุ']].map(([v,t])=>{const a=FL.filter(k=>(FM[k]||'')===v);return a.length?`<h2>${t} (${a.length})</h2><ul class="cols">${a.map(k=>`<li>${D[k].n}</li>`).join('')}</ul>`:''}).join('')};
+ $('form').innerHTML=FST==='none'?'':[['y','มีใน รพ.'],['n','ไม่มีใน รพ.'],['','ยังไม่ระบุ']].map(([v,t])=>{const a=FL.filter(k=>(FM[k]||'')===v);return a.length?`<h2>${t} (${a.length})</h2><ul class="cols ${v==='n'?'off':''}">${a.map(k=>`<li>${D[k].n}</li>`).join('')}</ul>`:''}).join('')};
 const call=async p=>{let r;try{r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(p),redirect:'follow',credentials:'omit',referrerPolicy:'no-referrer'}).then(x=>x.json())}catch(e){throw{code:'NET',message:'ติดต่อระบบไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองใหม่'}}
  if(!r||!r.ok)throw{code:r&&r.code||'ERR',message:r&&r.error||'ระบบขัดข้อง ลองใหม่อีกครั้ง',data:r&&r.data};return r};
-const loadF=async()=>{if(!API)return;try{const r=await call({a:'form'});if(!A.t)setF(r)}catch(e){FST='err'}form();pick()};
+const loadF=async()=>{if(!API)return;try{const r=await call({a:'form'});if(!A.t)setF(r)}catch(e){FST='err'}draw()};
+const draw=()=>{form();pick();table();trend();renal()};
 
 /* ---------- Admin ---------- */
 const TK='rk-atb-admin',A={t:'',name:'',st:'mail',email:'',rid:'',ref:'',dr:{},list:null,msg:'',bad:false,busy:false};
@@ -437,7 +447,7 @@ const adm=()=>{const box=$('adm'),m=A.msg?`<div class="msg ${A.bad?'stop':''}" r
  <form class="log" data-f="add"><label for="ana">เพิ่ม admin: ชื่อ</label><input id="ana" maxlength="60" autocomplete="off" required><label for="anm">อีเมล</label><input id="anm" type="email" maxlength="254" autocomplete="off" required><button ${dis}>เพิ่ม admin</button></form>`};
 const act=async(fn,sel)=>{if(A.busy)return;A.busy=true;say('');const keepIn=['ana','anm'].map(i=>$(i)&&$(i).value);adm();
  try{await fn()}catch(e){if(e.code==='AUTH'){keep('');A.name='';A.st='mail';A.list=null}else if(e.code==='CONFLICT'&&e.data)setF(e.data);say(e.message||'ระบบขัดข้อง ลองใหม่อีกครั้ง',true);if(e.code!=='AUTH'&&$('ana'))A.back=keepIn}
- A.busy=false;adm();form();pick();if(A.back&&$('ana')){$('ana').value=A.back[0]||'';$('anm').value=A.back[1]||''}A.back=null;const f=sel&&document.querySelector('#adm '+sel);f&&f.focus()};
+ A.busy=false;adm();draw();if(A.back&&$('ana')){$('ana').value=A.back[0]||'';$('anm').value=A.back[1]||''}A.back=null;const f=sel&&document.querySelector('#adm '+sel);f&&f.focus()};
 const openA=()=>act(async()=>{const r=await call({a:'me',t:A.t});A.name=r.name;setF(r);A.list=(await call({a:'admins',t:A.t})).admins});
 $('adm').addEventListener('submit',e=>{e.preventDefault();const f=e.target.dataset.f;
  if(f==='mail'){A.email=$('aem').value.trim();act(async()=>{const r=await call({a:'otpSend',email:A.email});A.rid=r.rid;A.ref=r.ref;A.st='code'},'input')}
