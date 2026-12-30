@@ -120,7 +120,7 @@ tr,.hb,.big,.sign{break-inside:avoid}h2,h3{break-after:avoid}.trk,.trk i,.c,.big
   <a href="#formulary">Hospital formulary</a>
   <a href="#method">วิธีคิดและ references</a>
   <a href="#admin">Admin log in</a>
-  <div class="ver">รุ่น 0.5.0 beta<br>30 ธ.ค. 2569<br>Antibiogram ม.ค. 2567 ถึง ส.ค. 2569</div>
+  <div class="ver">รุ่น 0.5.1 beta<br>30 ธ.ค. 2569<br>Antibiogram ม.ค. 2567 ถึง ส.ค. 2569</div>
 </nav>
 <div id="shade" hidden></div>
 <main>
@@ -199,6 +199,7 @@ tr,.hb,.big,.sign{break-inside:avoid}h2,h3{break-after:avoid}.trk,.trk i,.c,.big
   <h2>Antibiogram ของ รพ.</h2>
   <ul>
     <li><b>ปี 2567 และ 2568:</b> คัดลอกจากตาราง antibiogram ของ รพ. (PDF) 320 และ 313 isolates ตรวจทาน 1,233 ช่องด้วยการอ่านสองวิธี ผลตรงกัน เอกสารไม่ได้ระบุว่านับเฉพาะ first isolate ของผู้ป่วยหรือไม่</li>
+    <li><b>Culture:</b> รพ. ไม่ได้ทำ culture เองทุกประเภท ต้องส่งตรวจนอก รพ. ข้อมูลในแอปคือผลของผู้ป่วยที่ รพ. ส่งตรวจ</li>
     <li><b>ปี 2569:</b> นับใหม่จาก culture result 1 ม.ค. ถึง 31 ส.ค. ใช้ first isolate ของผู้ป่วยแต่ละคนต่อ species ได้ 174 isolates จาก 156 คน (ทั้งหมด 221 isolates) ไม่รวม CRE screening</li>
     <li><b>% susceptible:</b> นับเฉพาะผล S ไม่รวม I และ SDD</li>
     <li><b>จำนวนน้อย:</b> น้อยกว่า 30 isolates แสดงเป็นขอบประ ไม่ควรใช้เรียงลำดับยา น้อยกว่า 5 ไม่แสดงค่า เพื่อไม่ให้ชี้ถึงผู้ป่วยรายใด</li>
@@ -220,7 +221,7 @@ tr,.hb,.big,.sign{break-inside:avoid}h2,h3{break-after:avoid}.trk,.trk i,.c,.big
   <ul>
     <li>ช่วยตอบว่าต้องให้ ATB หรือไม่ ใช้เกณฑ์ RDU ของไทยเป็นหลัก <a href="#method">[11]</a> <a href="#method">[15]</a> <a href="#method">[18]</a> และเทียบกับ guideline ต่างประเทศ <a href="#method">[10]</a> <a href="#method">[12]</a> <a href="#method">[13]</a> <a href="#method">[14]</a> <a href="#method">[16]</a></li>
     <li><b>Fresh wound:</b> guideline ไทยให้ ATB ในแผลเสี่ยง 2 วัน ส่วน AAST 2024 แคบกว่าและไม่เกิน 24 ชั่วโมง ให้แพทย์ของ รพ. ตกลงกันว่าจะใช้เกณฑ์ใด</li>
-    <li><b>Acute diarrhea:</b> guideline ไทยใช้ norfloxacin เป็นตัวหลัก ส่วน ACG ให้ azithromycin เป็น first-line ใน Southeast Asia แอปแสดงทั้งสองตัว</li>
+    <li><b>Acute diarrhea:</b> guideline ไทยใช้ norfloxacin เป็นตัวหลัก ส่วน ACG ให้ azithromycin เป็น first-line ใน Southeast Asia แอปแสดงทั้งสองตัว ส่วน stool culture รพ. ส่งเฉพาะเมื่อสงสัยการระบาด โดยแจ้งงานระบาดก่อน หน้านี้จึงใช้อาการกับ stool exam</li>
     <li>ไม่ได้ใช้ antibiogram ของ รพ. เพราะไม่มีผลเชื้อจากสามกลุ่มนี้มากพอ</li>
   </ul>
   <h2>ข้อจำกัดของข้อมูลต้นทาง</h2>
@@ -357,13 +358,13 @@ const pick=()=>{const c=ctx(),s=S[c.syn];$('pregbox').hidden=c.sex==='m';let h='
  if(c.all)h+=m('<b>Severe allergy ต่อ penicillin หรือ cephalosporin</b>ซ่อนยากลุ่ม beta-lactam ทั้งหมด รวม carbapenem ซักประวัติ drug allergy อีกครั้งและปรึกษาเภสัชกร');
  if(!r.mel)h+=`<p class="small">${c.dia?'Dialysis หรือ AKI: ไม่คำนวณ CrCl':c.cr!==null?`<b>CrCl ${c.cr} mL/min</b> (Cockcroft-Gault${c.adj?' ใช้ adjusted body weight '+Math.round(c.dw)+' kg เพราะน้ำหนักเกิน':''}) dose ด้านล่างปรับแล้ว${c.ht?'':' ถ้ามี obesity ให้ใส่ส่วนสูงด้วย เพื่อใช้ adjusted body weight'}`:'ยังไม่มีค่า CrCl dose ด้านล่างสำหรับ normal renal function กรอกอายุ เพศ น้ำหนัก และ creatinine เพื่อปรับ'}</p>`;
  if(r.nolocal)h+=m(r.nolocal);
- if(r.mel)h+='<div class="blk"><h2>สิ่งที่ควรรู้</h2><ul><li>Intensive phase: ceftazidime หรือ meropenem (inj) อย่างน้อย 2 สัปดาห์ '+ref(7)+'</li><li>Eradication phase: co-trimoxazole หรือ amoxicillin/clavulanate 3 ถึง 6 เดือน '+ref(7)+'</li><li>Ceftriaxone ไม่อยู่ในยาที่ CDC แนะนำ ถ้าสงสัยโรคนี้ให้ปรึกษาก่อนเลือกยา</li><li>แจ้ง lab ว่าสงสัยโรคนี้เมื่อส่ง culture</li></ul></div>';
+ if(r.mel)h+='<div class="blk"><h2>สิ่งที่ควรรู้</h2><ul><li>Intensive phase: ceftazidime หรือ meropenem (inj) อย่างน้อย 2 สัปดาห์ '+ref(7)+'</li><li>Eradication phase: co-trimoxazole หรือ amoxicillin/clavulanate 3 ถึง 6 เดือน '+ref(7)+'</li><li>Ceftriaxone ไม่อยู่ในยาที่ CDC แนะนำ ถ้าสงสัยโรคนี้ให้ปรึกษาก่อนเลือกยา</li><li>แจ้ง lab ปลายทางว่าสงสัยโรคนี้เมื่อส่ง culture</li></ul></div>';
  let hid=0;
  for(const b of r.b){const x=b.x.filter(z=>{const k=c.all&&D[z.d].beta;hid+=k?1:0;return!k});if(!x.length)continue;
   const inn=`${b.p?`<p>${b.p}</p>`:''}${x.map(z=>rx(z,c,s.sp)).join('')}`;
   h+=b.low&&!b.now?`<details class="blk"><summary>ไม่ตรงกับข้อมูลที่กรอก: ${b.h}</summary>${inn}</details>`:`<div class="blk ${b.now?'now':''}"><h2>${b.h}</h2>${inn}</div>`}
  if(hid&&!r.b.some(b=>b.x.some(z=>!D[z.d].beta)))h+=m('<b>ไม่เหลือทางเลือกในแอป</b>ปรึกษาแพทย์เฉพาะทางหรือเภสัชกรทันที','stop');
- const w=[...(r.w||[])];if(c.preg&&s.sp!=='Urine')w.unshift('Pregnancy: ให้เภสัชกรตรวจความปลอดภัยของยาทุกตัวก่อนสั่ง');if(!r.mel)w.push('ส่ง culture ก่อนให้ยา และทบทวนยาเมื่อผลออก ถ้า susceptible ต่อ narrower-spectrum drug ให้เปลี่ยน (de-escalation)');
+ const w=[...(r.w||[])];if(c.preg&&s.sp!=='Urine')w.unshift('Pregnancy: ให้เภสัชกรตรวจความปลอดภัยของยาทุกตัวก่อนสั่ง');if(!r.mel)w.push('ส่ง culture ก่อนให้ยา (ทุกประเภทส่งตรวจนอก รพ.) และทบทวนยาเมื่อผลออก ถ้า susceptible ต่อ narrower-spectrum drug ให้เปลี่ยน (de-escalation)');
  if(c.syn==='pye'&&!c.all&&!c.preg){const v=T['2026|Urine'].o['Escherichia coli'].d.CRO;h+=m(`<b>E. coli ใน urine ของ รพ. susceptible ต่อ ceftriaxone เพียง ${v[2]}% (n ${v[1]}, ปี 2569)</b>Guideline ยังให้ ceftriaxone เป็น first-line เมื่อไม่มี sepsis แพทย์ของ รพ. ควรตกลงกันว่าจะปรับลำดับตามข้อมูลนี้หรือไม่`)}
  if(w.length)h+=`<div class="blk"><h2>อย่าลืม</h2><ul>${w.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
  h+=`<p class="small">คำแนะนำในหน้านี้เป็นรุ่น beta แพทย์และเภสัชกรของ รพ. ดูเบื้องต้นแล้ว. References หลัก ${ref(...r.r)}</p>`;
@@ -386,17 +387,17 @@ const N={
    if(c.crush||c.punc||c.edge||c.deep||c.len||c.late||c.host)return{k:'go',h:'พิจารณาให้ ATB ไม่เกิน 2 วัน',p:'Guideline ไทยจัดเป็นแผลที่เสี่ยงติดเชื้อ และให้ 2 วัน '+ref(11,15,18)+' ส่วน AAST 2024 ให้เฉพาะแผลหรือผู้ป่วยที่เสี่ยงสูง และไม่เกิน 24 ชั่วโมง '+ref(12),x:c.all?[x('CLI','300 mg PO tid')]:[x('DIC','250 ถึง 500 mg PO qid','ก่อนอาหารและก่อนนอน'),x('LEX','500 mg PO qid','alternative')],r:[11,12,18]};
    return{k:'no',h:'ไม่ต้องให้ ATB',p:'Clean wound ในผู้ป่วยที่ภูมิคุ้มกันปกติ ติดเชื้อน้อยกว่า 5% และ ATB ทั้ง PO, inj และ topical ไม่ช่วยลดการติดเชื้อ '+ref(18,12),r:[11,12,18]}},
   w:c=>['ล้างแผลด้วย NSS หรือน้ำสะอาด ไม่ใส่ antiseptic ลงในแผลที่ล้างสะอาดแล้ว '+ref(18),'Tetanus: ฉีด Td ถ้าวัคซีนไม่ครบหรือไม่ทราบประวัติ ถ้าครบแล้วให้กระตุ้นเมื่อเข็มสุดท้ายเกิน 10 ปีใน clean minor wound หรือเกิน 5 ปีในแผลอื่น พิจารณา TIG ถ้าแผลสกปรกและวัคซีนไม่ครบ '+ref(19),...(c.bite?['Rabies: ประเมิน rabies vaccine และ RIG ทุกรายที่ถูกสัตว์เลี้ยงลูกด้วยนมกัด '+ref(11)]:[]),'บอกผู้ป่วยให้กลับมาเมื่อปวด บวม แดงมากขึ้น มีหนอง หรือมี fever และนัดดูแผลใน 2 ถึง 3 วันถ้าเป็นแผลเสี่ยง']},
- diarrhea:{t:'Acute diarrhea',lead:'ผู้ใหญ่ที่ถ่ายเหลวไม่เกิน 14 วัน ติ๊กเฉพาะข้อที่พบ',
-  g:[['อาการและ stool exam',[['fev','Fever ตั้งแต่ 38°C'],['blood','ถ่ายเป็นเลือดหรือมูกเลือด (dysentery)'],['wbc','Stool exam พบทั้ง WBC และ RBC'],['chol','สงสัย cholera: ถ่ายเป็นน้ำซาวข้าวปริมาณมาก หรือมีการระบาด']]],
+ diarrhea:{t:'Acute diarrhea',n:c=>c.out||c.chol?'<b>แจ้งงานระบาดก่อนส่ง stool culture</b>งานระบาดประสานขออุปกรณ์เก็บตัวอย่างจากส่วนกลาง ระหว่างรอให้รักษาตามอาการได้เลย ไม่ต้องรอผล culture':'',lead:'ผู้ใหญ่ที่ถ่ายเหลวไม่เกิน 14 วัน ติ๊กเฉพาะข้อที่พบ',
+  g:[['อาการและ stool exam',[['fev','Fever ตั้งแต่ 38°C'],['blood','ถ่ายเป็นเลือดหรือมูกเลือด (dysentery)'],['wbc','Stool exam พบทั้ง WBC และ RBC'],['chol','สงสัย cholera: ถ่ายเป็นน้ำซาวข้าวปริมาณมาก หรือสัมผัสผู้ป่วย cholera'],['out','สงสัยการระบาด: ป่วยหลายรายในเวลาใกล้กันหรือจากแหล่งเดียวกัน']]],
    ['ผู้ป่วย',[['host','Severe immunocompromised'],['cd','ได้ ATB หรือ admit ในช่วง 3 เดือนที่ผ่านมา']]],
    ['ต้องดูก่อน',[['sep','Sepsis หรือ shock ที่ไม่ดีขึ้นหลังให้สารน้ำ']]]],
   f:c=>{const inv=c.fev&&(c.blood||c.wbc);
-   if(c.sep)return{k:'stop',h:'ดูแลแบบ sepsis',p:'ให้สารน้ำ ส่ง hemoculture และ stool culture แล้วไปที่หน้าเลือกยา: '+go2('sepx','Sepsis, unknown source')};
-   if(c.chol)return{k:'go',h:'Cholera: ให้ ATB ร่วมกับ rehydration',p:'Rehydration สำคัญที่สุด ส่ง stool culture หรือ rectal swab ก่อนให้ยา และแจ้งงานควบคุมโรคทันที เลือกตัวใดตัวหนึ่งตาม susceptibility ในพื้นที่ '+ref(10),x:[x('AZM','1 g PO single dose'),...(c.pg?[]:[x('DOX','300 mg PO single dose'),x('CIP','1 g PO single dose')])],r:[10]};
-   if(c.cd&&!inv)return{k:'no',h:'ยังไม่ให้ empiric ATB',p:'นึกถึง C. difficile: หยุด ATB เดิมถ้าทำได้ ส่ง C. difficile test ถ้าส่งได้ และปรึกษาอายุรแพทย์',r:[13]};
-   if(inv)return{k:'go',h:'พิจารณาให้ ATB',p:'Invasive diarrhea: ส่ง stool culture ก่อนให้ยา เลือกตัวใดตัวหนึ่ง และปรับตามผล '+(c.cd?'นึกถึง C. difficile ด้วย ':'')+ref(13,14,15),x:[x('AZM','500 mg PO once daily 3 วัน','ACG ให้เป็น first-line ใน Southeast Asia เพราะ Campylobacter ดื้อ fluoroquinolone มาก'),...(c.pg?[]:[x('NOR','400 mg PO bid 3 ถึง 5 วัน','ตาม guideline RDU ไทย'),x('CIP','500 mg PO bid 3 วัน')])],r:[13,14,15]};
-   if(c.host)return{k:'go',h:'ส่ง stool culture และปรึกษาอายุรแพทย์',p:'IDSA ให้พิจารณา empiric ATB เมื่อ immunocompromised และป่วยรุนแรง แอปไม่เสนอยาในกรณีนี้ '+ref(13),r:[13]};
-   if(c.blood||c.wbc)return{k:'no',h:'ยังไม่ให้ ATB รอผล stool culture',p:'ถ่ายเป็นเลือดแต่ไม่มี fever ต้องระวัง STEC ซึ่ง ATB อาจเพิ่มความเสี่ยง HUS และนึกถึง E. histolytica '+ref(13),r:[13]};
+   if(c.sep)return{k:'stop',h:'ดูแลแบบ sepsis',p:'ให้สารน้ำ ส่ง hemoculture และ stool exam แล้วไปที่หน้าเลือกยา: '+go2('sepx','Sepsis, unknown source')};
+   if(c.chol)return{k:'go',h:'Cholera: ให้ ATB ร่วมกับ rehydration',p:'Rehydration สำคัญที่สุด เลือกตัวใดตัวหนึ่งตาม susceptibility ในพื้นที่ '+ref(10),x:[x('AZM','1 g PO single dose'),...(c.pg?[]:[x('DOX','300 mg PO single dose'),x('CIP','1 g PO single dose')])],r:[10]};
+   if(c.cd&&!inv)return{k:'no',h:'ยังไม่ให้ empiric ATB',p:'นึกถึง C. difficile: หยุด ATB เดิมถ้าทำได้ และปรึกษาอายุรแพทย์เรื่องส่งตรวจ C. difficile',r:[13]};
+   if(inv)return{k:'go',h:'พิจารณาให้ ATB',p:'Invasive diarrhea: เลือกตัวใดตัวหนึ่ง '+(c.wbc?'':'ส่ง stool exam ช่วยยืนยันโดยไม่ต้องรอผลถ้าอาการมาก ')+'และประเมินซ้ำใน 2 ถึง 3 วัน '+(c.cd?'นึกถึง C. difficile ด้วย ':'')+ref(13,14,15),x:[x('AZM','500 mg PO once daily 3 วัน','ACG ให้เป็น first-line ใน Southeast Asia เพราะ Campylobacter ดื้อ fluoroquinolone มาก'),...(c.pg?[]:[x('NOR','400 mg PO bid 3 ถึง 5 วัน','ตาม guideline RDU ไทย'),x('CIP','500 mg PO bid 3 วัน')])],r:[13,14,15]};
+   if(c.host)return{k:'go',h:'ส่ง stool exam และปรึกษาอายุรแพทย์',p:'IDSA ให้พิจารณา empiric ATB เมื่อ immunocompromised และป่วยรุนแรง แอปไม่เสนอยาในกรณีนี้ '+ref(13),r:[13]};
+   if(c.blood||c.wbc)return{k:'no',h:c.wbc?'ยังไม่ให้ ATB และติดตามอาการ':'ยังไม่ให้ ATB ส่ง stool exam ก่อน',p:'ไม่มี fever ต้องระวัง STEC ซึ่ง ATB อาจเพิ่มความเสี่ยง HUS ให้ดู E. histolytica trophozoite ใน stool exam ด้วย ถ้าพบให้รักษาเฉพาะโรค '+ref(13),r:[13]};
    return{k:'no',h:'ไม่ต้องให้ ATB',p:(c.fev?'มี fever อย่างเดียว โดยไม่มีเลือดในอุจจาระหรือ WBC และ RBC ยังไม่ใช่ข้อบ่งชี้ '+ref(15)+'. ':'')+'ส่วนใหญ่เกิดจาก virus หรือ toxin ซึ่ง ATB ไม่ช่วยให้หายเร็วขึ้น '+ref(13,14),r:[13,14,15]}},
   w:c=>['ให้ ORS และประเมิน dehydration ทุกราย ถ้า severe ให้ IV fluid',...(c.fev||c.blood||c.wbc||c.cd?['เลี่ยง loperamide เมื่อมี fever, ถ่ายเป็นเลือด หรือสงสัย C. difficile']:[]),'บอกผู้ป่วยให้กลับมาเมื่อมี fever ถ่ายเป็นเลือด ดื่มน้ำไม่ได้ ปัสสาวะน้อย หรือไม่ดีขึ้นใน 2 ถึง 3 วัน']},
  uri:{t:'URI',lead:'Common cold, pharyngitis, sinusitis และ acute bronchitis ในผู้ใหญ่ ติ๊กเฉพาะข้อที่พบ',
@@ -417,7 +418,7 @@ const NC=[['all','Severe allergy ต่อ penicillin หรือ cephalosporin
 const need=p=>{const q=N[p],c=NS[p]||(NS[p]={}),o=q.f(c),ds=(o.x||[]).filter(z=>!(c.all&&D[z.d].beta));
  const one=z=>{const d=D[z.d];return`<div class="rx ${off(z.d)}"><div><h3>${d.n.replace(/ \((PO|dose|inj).*\)$/,'')} ${av(z.d)}</h3><div class="ds">${c.ren&&!['AZM','DOX','CLI'].includes(z.d)?ASK+'เรื่อง dose':z.o}</div>${z.t?`<div class="nt">${z.t}</div>`:''}</div></div>`};
  const hd=Object.values(c).some(Boolean)?o.h:'ถ้าไม่พบข้อใดเลย: '+o.h;$('b-'+p).className='vbar '+o.k;$('b-'+p).textContent=hd;
- $('n-'+p).innerHTML=`<div class="msg vd ${o.k}"><b>${hd}</b>${o.p||''}</div>${ds.map(one).join('')}${o.pgx?`<div class="msg stop"><b>Pregnancy ร่วมกับ severe allergy</b>${ASK}และสูติแพทย์ก่อนเลือกยา</div>`:''}${o.k==='stop'?'':`<div class="blk"><h2>อย่าลืม</h2><ul>${q.w(c).map(z=>`<li>${z}</li>`).join('')}</ul></div>`}${o.r?`<p class="small">References หลัก ${ref(...o.r)}</p>`:''}`};
+ $('n-'+p).innerHTML=`<div class="msg vd ${o.k}"><b>${hd}</b>${o.p||''}</div>${q.n&&q.n(c)?`<div class="msg">${q.n(c)}</div>`:''}${ds.map(one).join('')}${o.pgx?`<div class="msg stop"><b>Pregnancy ร่วมกับ severe allergy</b>${ASK}และสูติแพทย์ก่อนเลือกยา</div>`:''}${o.k==='stop'?'':`<div class="blk"><h2>อย่าลืม</h2><ul>${q.w(c).map(z=>`<li>${z}</li>`).join('')}</ul></div>`}${o.r?`<p class="small">References หลัก ${ref(...o.r)}</p>`:''}`};
 for(const p in N){const q=N[p],ck=([k,t])=>`<label class="ck"><input type="checkbox" data-n="${k}"><span>${t}</span></label>`;
  $('p-'+p).innerHTML=`<h1>${q.t}: ต้องให้ ATB ไหม</h1><p class="lead">${q.lead}</p><p class="newp"><b>หน้าใหม่:</b> แพทย์และเภสัชกรของ รพ. ยังไม่ได้ทบทวน</p><div class="two"><form onsubmit="return false">${[...q.g,['ใช้เลือกยา',NC]].map(([h,l])=>`<fieldset><legend>${h}</legend>${l.map(ck).join('')}</fieldset>`).join('')}<button type="button" class="ghost">ล้างข้อมูลผู้ป่วย</button><p class="small">ค่าที่ติ๊กไม่ถูกส่งออกไปที่ใด</p></form><div id="n-${p}" aria-live="polite"></div></div><button type="button" id="b-${p}" class="vbar"></button>`;
  const f=$('p-'+p).querySelector('form'),all=[...f.querySelectorAll('input')];
